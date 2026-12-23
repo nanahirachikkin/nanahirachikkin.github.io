@@ -166,7 +166,7 @@ const dish = {
   }
 };
 // ▼ 今週の日替わり（正式版では、店主がスマホで更新した内容を読み込む）
-const WEEKLY = { from: '2026-12-21', to: '2026-12-27', name: '見本：唐揚げ定食', price: '', note: '内容と価格は、毎週ここに入ります。', img: 'assets/images/karaage.webp' };
+const WEEKLY = { from: '2026-12-21', to: '2026-12-27', name: '唐揚げ定食', price: '980円', note: 'ななひらの看板メニューです。', img: 'assets/images/karaage.webp' };
 // ▼ これまでのメニュー（写真が届いたら1行ずつ足す）
 const PAST = [
   { img: 'assets/images/tonjiru.webp', name: '豚汁定食', pos: '80% 50%' }, { img: 'assets/images/main.webp', name: 'サーモンアボカド丼' },
@@ -291,7 +291,7 @@ html:not(.js) .again{display:none}
 <section class="sec wrap weekly" id="weekly" style="margin-top:60px">
   <h2 class="ttl">weekly</h2>
   <div class="wk2"><figure class="photo" id="wImg"><img src="assets/images/karaage.webp" alt="今週の日替わり"></figure>
-  <div><span class="badge">今週の日替わり</span><p class="when" id="wWhen">12/21 – 12/27</p><h3 id="wName">見本：唐揚げ定食</h3><p class="price" id="wPrice"></p><p class="nt" id="wNote">内容と価格は、毎週ここに入ります。</p>
+  <div><span class="badge">今週の日替わり</span><p class="when" id="wWhen">12/21 – 12/27</p><h3 id="wName">唐揚げ定食</h3><p class="price" id="wPrice">980円</p><p class="nt" id="wNote">ななひらの看板メニューです。</p>
   <p class="nt">水曜は定休日、日曜はランチのみです。</p></div></div>
 </section>
 
@@ -443,7 +443,7 @@ html:not(.js) .again{display:none}
 .hours span{font:700 12px/1.4 var(--jp);color:var(--sub);letter-spacing:.1em}.hours b{display:block;font:600 clamp(19px,5vw,26px)/1.4 var(--en);white-space:nowrap}.hours small{font-size:12px}
 .week{width:100%;border-collapse:collapse;table-layout:fixed;font:500 14px/1.4 var(--jp);text-align:center}.week th,.week td{padding:10px 0;font-weight:500;border-bottom:1px solid var(--line)}.week .now{background:var(--y);font-weight:700}.week thead .now::after{content:"今日";display:block;font-size:11px}
 .wk{font-size:13px;margin-top:12px}
-.map{display:grid;place-content:center;justify-items:center;gap:12px;min-height:300px;background:#F4F2EE;text-align:center;font-size:14px;color:var(--sub)}.map svg{width:36px;height:46px}
+.map{display:grid;place-content:stretch;justify-items:center;gap:12px;min-height:300px;background:#F4F2EE;text-align:center;font-size:14px;color:var(--sub)}.map svg{width:36px;height:46px}.map iframe{border:0;width:100%;height:100%;min-height:300px;display:block}
 .mphoto{--r:4/3;margin-top:4px}
 .ib{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 @media(min-width:860px){.ig{grid-template-columns:1fr 1fr;gap:72px}}
@@ -458,8 +458,8 @@ html:not(.js) .again{display:none}
     <tbody><tr><th scope="row">ひる</th><td>○</td><td>○</td><td class="off">休</td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><th scope="row">よる</th><td>○</td><td>○</td><td class="off">休</td><td>○</td><td>○</td><td>○</td><td class="off">休</td></tr></tbody></table>
     <p class="wk">定休日は水曜日です。ほかに不定休があります。日曜日はランチ営業のみです。</p>
     <div class="ib"><a class="btn y" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AA%E3%81%AA%E3%81%B2%E3%82%89%E3%83%81%E3%83%83%E3%82%AD%E3%83%B3%20%E5%B1%B1%E5%8F%A3%E7%9C%8C%E5%AE%87%E9%83%A8%E5%B8%82%E8%8A%9D%E4%B8%AD%E7%94%BA7-20" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map"/></svg>Google マップで見る</a><a class="btn" href="tel:0836399919"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>電話をかける</a></div></div>
-  <div class="rise"><!-- 正式版：<div class="map">の中身を、Googleマップの「共有 → 地図を埋め込む」で出る<iframe loading="lazy" title="ななひらチッキンの地図">に差し替え -->
-    <div class="map"><svg viewBox="0 0 48 60" aria-hidden="true"><path d="M24 58S44 38 44 22a20 20 0 0 0-40 0c0 16 20 36 20 36Z" fill="#E39A2A"/><circle cx="24" cy="22" r="8" fill="#fff"/></svg><p><span class="nb">正式版では、ここに</span><span class="nb">Googleマップが入ります</span></p></div>
+  <div class="rise">
+    <div class="map"><iframe title="ななひらチッキンの地図" src="https://maps.google.com/maps?q=%E3%81%AA%E3%81%AA%E3%81%B2%E3%82%89%E3%83%81%E3%83%83%E3%82%AD%E3%83%B3%20%E5%B1%B1%E5%8F%A3%E7%9C%8C%E5%AE%87%E9%83%A8%E5%B8%82%E8%8A%9D%E4%B8%AD%E7%94%BA7-20&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <figure class="photo mphoto"><img src="assets/images/mejirushi.webp" alt="黄色い看板と、山吹色の暖簾がかかった入口" loading="lazy"></figure></div></div>
 </section>
 </main>
