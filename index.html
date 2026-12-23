@@ -174,15 +174,16 @@ const PAST = [
   { img: 'assets/images/d-plate.webp', name: 'ななひらプレート' }, { img: 'assets/images/c-wkatsu.webp', name: 'Wカツ定食' }, { img: 'assets/images/m-teppan.webp', name: '鉄板チキン定食' },
   { img: 'assets/images/d-choinomi.webp', name: 'ちょいのみセット' }, { img: 'assets/images/m-nanban.webp', name: 'チキン南蛮定食' }, { img: 'assets/images/t-omusubi.webp', name: 'ななひらおむすびセット' }
 ];
-// ▼ 見本：更新画面で入れた内容があれば、それを表示（正式版では店主が更新したデータを読み込む）
-try {
-  const w = JSON.parse(localStorage.getItem('nanahira-weekly') || 'null');
-  if (w && w.name) Object.assign(WEEKLY, w);
-  const pp = JSON.parse(localStorage.getItem('nanahira-past') || '[]');
-  if (pp.length) { PAST.unshift(...pp); for (let n = pp.length; n > 0; n--) { const k = PAST.findIndex(p => !p.img); if (k < 0) break; PAST.splice(k, 1); } }
-  const ar = JSON.parse(localStorage.getItem('nanahira-archive') || 'null');
-  if (Array.isArray(ar)) { PAST.length = 0; PAST.push(...ar); }
-} catch (e) {}
+// ▼ 店主が管理画面で更新した内容（前に開いたときの分を先に使い、あとで最新に差し替える）
+const API = '';  // GASの「読むだけ」の窓口のURL
+let LIVE = null;
+try { LIVE = JSON.parse(localStorage.getItem('nh-live') || 'null'); } catch (e) {}
+const applyLive = d => {
+  if (!d) return;
+  if (d.weekly && d.weekly.name) Object.assign(WEEKLY, d.weekly);
+  if (Array.isArray(d.archive) && d.archive.length) { PAST.length = 0; PAST.push(...d.archive.filter(x => x && x.img)); }
+};
+applyLive(LIVE);
 document.documentElement.classList.add('js');
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const first = dish.next();
@@ -595,22 +596,27 @@ details{max-width:720px;margin:0 auto 24px;text-align:left;border-block:1px soli
   });
   addEventListener('load', () => DISHES.forEach(d => { new Image().src = d.src; }));
 
-  // 今週の日替わり
+  // 今週の日替わり・これまでのメニュー
   const md = d => { const [y, m, dd] = d.split('-').map(Number); const t = new Date(y, m - 1, dd); return `${m}/${dd}（${'日月火水木金土'[t.getDay()]}）`; };
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
+  const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const showMenu = () => {
   document.getElementById('wWhen').textContent = `${md(WEEKLY.from)} – ${md(WEEKLY.to)}`;
   document.getElementById('wName').textContent = WEEKLY.name;
   // 出す期間の間だけ、店名の下にも出す（更新されないまま期間が過ぎたら消える）
-  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
   if (WEEKLY.name && WEEKLY.from <= today && today <= WEEKLY.to) {
     document.getElementById('todayName').textContent = WEEKLY.name;
     document.getElementById('today').hidden = false;
-  }
+  } else document.getElementById('today').hidden = true;
   document.getElementById('wNote').textContent = WEEKLY.note;
   document.getElementById('wPrice').textContent = WEEKLY.price ? WEEKLY.price + '円' : '';
   document.querySelector('#wImg img').src = WEEKLY.img;
   // これまでのメニュー（2周分並べて、途切れずに流す）
-  const card = (p, dup) => `<figure${dup ? ' aria-hidden="true"' : ''}><div class="photo">${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy"${p.pos ? ` style="object-position:${p.pos}"` : ''}>` : '写真が入ります'}</div><figcaption>${p.name}</figcaption></figure>`;
+  const card = (p, dup) => `<figure${dup ? ' aria-hidden="true"' : ''}><div class="photo">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"${p.pos ? ` style="object-position:${p.pos}"` : ''}>` : '写真が入ります'}</div><figcaption>${esc(p.name)}</figcaption></figure>`;
   document.getElementById('belt').innerHTML = PAST.map(p => card(p)).join('') + PAST.map(p => card(p, 1)).join('');
+
+  };
+  showMenu();
 
   // Follow us：オレンジの背景の上では白に
   const fol = document.querySelector('.follow');
@@ -637,9 +643,10 @@ details{max-width:720px;margin:0 auto 24px;text-align:left;border-block:1px soli
   if (!wasOpen) plate();
   heroSec.classList.add('still');
 
-  // 営業中・準備中（更新画面で「表示する」にしたときだけ出す）
-  (() => {
-    let st = null; try { st = JSON.parse(localStorage.getItem('nanahira-status') || 'null'); } catch (e) {}
+  // 営業中・準備中（管理画面で「表示する」にしたときだけ出す）
+  const showStatus = src => {
+    let st = src ? JSON.parse(JSON.stringify(src)) : null;
+    document.getElementById('openNow').hidden = true;
     if (new URLSearchParams(location.search).has('status-preview')) st = Object.assign({ show: true }, st, { show: true });
     if (!st || !st.show) return;
     const el = document.getElementById('openNow'), [, b, sp] = el.children;
@@ -661,7 +668,15 @@ details{max-width:720px;margin:0 auto 24px;text-align:left;border-block:1px soli
     const next = slots.find(([a]) => m < a);
     if (next) return show(false, '準備中', `${part}${next[2].split(' ')[0]}は${String(next[0] / 60 | 0).padStart(2, '0')}:${String(next[0] % 60).padStart(2, '0')}から`);
     show(false, '本日の営業は終了しました', '');
-  })();
+  };
+  showStatus(LIVE && LIVE.status);
+
+  // 最新の内容をGASから受け取って差し替える（届かなければ今の表示のまま）
+  if (API) fetch(API + '?t=' + Date.now()).then(r => r.json()).then(d => {
+    if (!d || !d.ok) return;
+    try { localStorage.setItem('nh-live', JSON.stringify(d)); } catch (e) {}
+    applyLive(d); showMenu(); showStatus(d.status);
+  }).catch(() => {});
 
   // 開閉メニュー
   const btn = document.querySelector('.burger'), nav = document.getElementById('gnav');
