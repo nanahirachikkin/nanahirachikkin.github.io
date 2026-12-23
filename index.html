@@ -176,12 +176,25 @@ const PAST = [
 ];
 // ▼ 店主が管理画面で更新した内容（前に開いたときの分を先に使い、あとで最新に差し替える）
 const API = 'https://script.google.com/macros/s/AKfycbwxXS0JltTgL51n5z2TcFj01XfdfrUM3mfrzmi7Npk8rNjGVvkc9I49qls4FEUCPgNo7Q/exec?api=1';  // GASの「読むだけ」の窓口
-let LIVE = null;
-try { LIVE = JSON.parse(localStorage.getItem('nh-live') || 'null'); } catch (e) {}
+let LIVE = null, LIVE_AT = 0;
+try { const c = JSON.parse(localStorage.getItem('nh-live2') || 'null'); if (c && c.data) { LIVE = c.data; LIVE_AT = +c.savedAt || 0; } } catch (e) {}
+// 写真は、このサイトの写真か、管理画面で入れた写真（Googleドライブ）だけ使う
+const okImg = u => typeof u === 'string' && (/^https:\/\/lh3\.googleusercontent\.com\/d\/[A-Za-z0-9_-]{10,}=w\d{2,4}$/.test(u) || /^(https:\/\/nanahirachikkin\.github\.io\/)?assets\/images\/[A-Za-z0-9_-]+\.(webp|jpg|jpeg|png)$/.test(u)) ? u : '';
+const okPos = v => { const m = /^(\d{1,3})% (\d{1,3})%$/.exec(v || ''); return m && +m[1] <= 100 && +m[2] <= 100 ? v : ''; };
+const okDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
 const applyLive = d => {
   if (!d) return;
-  if (d.weekly && d.weekly.name) Object.assign(WEEKLY, d.weekly);
-  if (Array.isArray(d.archive) && d.archive.length) { PAST.length = 0; PAST.push(...d.archive.filter(x => x && x.img)); }
+  const w = d.weekly;
+  if (w && typeof w.name === 'string' && w.name && okDate(w.from) && okDate(w.to)) {
+    WEEKLY.name = w.name.slice(0, 30); WEEKLY.from = w.from; WEEKLY.to = w.to;
+    WEEKLY.price = /^\d{1,6}$/.test(w.price || '') ? w.price : '';
+    WEEKLY.note = typeof w.note === 'string' ? w.note.slice(0, 60) : '';
+    if (okImg(w.img)) WEEKLY.img = w.img;
+  }
+  if (Array.isArray(d.archive)) {
+    PAST.length = 0;
+    d.archive.slice(0, 60).forEach(x => { const img = x && okImg(x.img); if (img) PAST.push({ img, name: String(x.name || '').slice(0, 24), pos: okPos(x.pos) }); });
+  }
 };
 applyLive(LIVE);
 document.documentElement.classList.add('js');
@@ -612,7 +625,7 @@ details{max-width:720px;margin:0 auto 24px;text-align:left;border-block:1px soli
   document.getElementById('wPrice').textContent = WEEKLY.price ? WEEKLY.price + '円' : '';
   document.querySelector('#wImg img').src = WEEKLY.img;
   // これまでのメニュー（2周分並べて、途切れずに流す）
-  const card = (p, dup) => `<figure${dup ? ' aria-hidden="true"' : ''}><div class="photo">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"${p.pos ? ` style="object-position:${p.pos}"` : ''}>` : '写真が入ります'}</div><figcaption>${esc(p.name)}</figcaption></figure>`;
+  const card = (p, dup) => `<figure${dup ? ' aria-hidden="true"' : ''}><div class="photo">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"${okPos(p.pos) ? ` style="object-position:${okPos(p.pos)}"` : ''}>` : '写真が入ります'}</div><figcaption>${esc(p.name)}</figcaption></figure>`;
   document.getElementById('belt').innerHTML = PAST.map(p => card(p)).join('') + PAST.map(p => card(p, 1)).join('');
 
   };
@@ -669,12 +682,13 @@ details{max-width:720px;margin:0 auto 24px;text-align:left;border-block:1px soli
     if (next) return show(false, '準備中', `${part}${next[2].split(' ')[0]}は${String(next[0] / 60 | 0).padStart(2, '0')}:${String(next[0] % 60).padStart(2, '0')}から`);
     show(false, '本日の営業は終了しました', '');
   };
-  showStatus(LIVE && LIVE.status);
+  // 前に受け取った営業の情報は、15分以内のものだけ使う（古いまま「営業中」と出さないため）
+  showStatus(LIVE && Date.now() - LIVE_AT < 15 * 60 * 1000 && LIVE_AT <= Date.now() ? LIVE.status : null);
 
   // 最新の内容をGASから受け取って差し替える（届かなければ今の表示のまま）
-  if (API) fetch(API + '&t=' + Date.now()).then(r => r.json()).then(d => {
-    if (!d || !d.ok) return;
-    try { localStorage.setItem('nh-live', JSON.stringify(d)); } catch (e) {}
+  if (API) fetch(API).then(r => r.json()).then(d => {
+    if (!d || d.ok !== true) return;
+    try { localStorage.setItem('nh-live2', JSON.stringify({ savedAt: Date.now(), data: d })); localStorage.removeItem('nh-live'); } catch (e) {}
     applyLive(d); showMenu(); showStatus(d.status);
   }).catch(() => {});
 
