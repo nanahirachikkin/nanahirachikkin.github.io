@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ななひらチッキン｜宇部の鶏料理と定食・お弁当・オードブル</title>
+<meta name="claude:search" content="宇部市の定食・お弁当のお店「ななひらチッキン」のホームページ提案用デモ。白地に山吹色1色の細い線の絵、暖簾をくぐるオープニング、余白の多いミニマルなおしながき、お持ち帰り、営業時間と地図リンクがある1ページのサイト。minimal restaurant website demo.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Zen+Maru+Gothic:wght@500;700&display=swap&family=Yusei+Magic&text=%E3%81%84%E3%81%9F%E3%81%A0%E3%81%8D%E3%81%BE%E3%81%99%EF%BC%81">
+<style>
+:root{color-scheme:light;--y:#E39A2A;--o:#E39A2A;--tint:#FFF8DC;--ink:#2E2620;--sub:#7A5A3F;--line:rgba(46,38,32,.16);
+--jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;--en:"Montserrat","Zen Maru Gothic",sans-serif;
+--gut:max(22px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px),calc(50vw - 520px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:500 15px/2 var(--jp);letter-spacing:.04em;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}a{color:inherit}svg{display:block}
+.nb{display:inline-block}
+:focus-visible{outline:2px solid var(--o);outline-offset:4px}
+.wrap{padding-inline:var(--gut)}.sec{position:relative;padding-block:clamp(96px,13vw,170px)}
+.ttl{font:600 clamp(30px,6vw,46px)/1 var(--en);letter-spacing:.02em;color:var(--o);margin-bottom:clamp(34px,5vw,56px)}
+.ttl.c{text-align:center}
+.lead{font:700 clamp(21px,4.4vw,30px)/1.7 var(--jp);letter-spacing:.08em;margin-bottom:26px}
+.more{display:inline-flex;align-items:center;gap:14px;min-height:48px;font:600 14px/1 var(--en);letter-spacing:.1em;text-decoration:none}
+.more::after{content:"";width:46px;height:1px;background:currentColor;transition:width .3s}.more:hover::after{width:70px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:10px 36px;border:1px solid var(--ink);border-radius:999px;font:700 15px/1.4 var(--jp);letter-spacing:.08em;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:#fff}.btn.y{background:var(--y);border-color:var(--y)}.btn.y:hover{background:var(--ink);border-color:var(--ink)}
+.ic{width:20px;height:20px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.photo{position:relative;overflow:hidden;aspect-ratio:var(--r,1/1);background:#F3EEE6}
+.photo>.art,.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo>figcaption{position:absolute;left:0;bottom:0;padding:2px 10px;background:#fff;font-size:12px}
+.photo:has(img)>figcaption,.photo:has(img)>.art{display:none}
+.js .rise{opacity:0;transform:translateY(20px)}.js .rise.in{opacity:1;transform:none;transition:opacity .9s ease,transform .9s ease}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.gate{display:none;position:fixed;inset:0;z-index:60;perspective:900px;perspective-origin:50% 25%}
+.opening .gate{display:block;transform-origin:50% 50%}@keyframes gateoff{to{visibility:hidden}}
+.gate .wall{position:absolute;left:0;right:0;top:0;height:9vh;background:#EFE6D6}
+.gate .rod{position:absolute;z-index:2;left:-2%;right:-2%;top:9vh;height:10px;border-radius:5px;background:linear-gradient(#7B5A3A,#4B3424)}
+.gate .cloth{position:absolute;left:0;right:0;top:calc(9vh + 4px);display:grid;grid-template-columns:repeat(3,1fr);gap:3px;transform-style:preserve-3d}
+.gate .p{position:relative;height:74vh;transform-origin:50% 0;background:linear-gradient(90deg,#EBA43C,#F6B957 18% 70%,#E9A23A);box-shadow:inset 0 -12px 18px rgba(120,70,0,.12),0 6px 14px rgba(60,34,0,.12)}
+.gate .loop{position:absolute;z-index:3;top:-12px;width:11%;height:26px;background:#FBF7EE;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.gate .loop.a{left:9%}.gate .loop.b{right:9%}.gate .loop.c{left:44.5%}
+.gate .ink{position:absolute;inset:0;overflow:hidden}
+.gate .ink b{position:absolute;top:15%;left:0;right:0;text-align:center;font:700 clamp(90px,24vw,250px)/1 var(--jp);color:#3B2A20}
+.gate .p.m{z-index:2;transform-origin:100% 0}
+.stage{position:relative;transform-origin:50% 40vh}
+.open{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:700 13px/1.5 var(--jp);color:var(--o);letter-spacing:.06em}
+.open[hidden]{display:none}
+.open i{width:9px;height:9px;border-radius:50%;background:var(--o);box-shadow:0 0 0 4px rgba(227,154,42,.18)}
+.open{flex-wrap:wrap;justify-content:center;max-width:100%}.open b{white-space:nowrap;padding:2px 12px;border-radius:999px;background:var(--o);color:#fff;letter-spacing:.12em}
+.open span{color:var(--sub);font-weight:500;font-size:12px}
+.open.off i{background:#B8ADA2;box-shadow:0 0 0 4px rgba(184,173,162,.2)}.open.off b{background:#fff;color:var(--sub);border:1.5px solid #CFC5BA}
+
+.hero .line{overflow:visible}.hero .line *,.hero .line .steam path{animation:none!important}.hero .line .steam path{opacity:.85}
+.pn{animation:sw 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.p1{animation-delay:-1.1s}.p2{animation-delay:-2.2s}
+@keyframes sw{0%,100%{transform:skewX(0) scaleY(1)}30%{transform:skewX(-4deg) scaleY(.985)}65%{transform:skewX(2.5deg)}}
+.ita{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .hero.plating .tray,.hero.plating .it{animation:put .6s cubic-bezier(.3,1.5,.5,1) forwards}
+  .hero.plating .tray{animation-delay:.3s}.hero.plating .rice{animation-delay:1s}.hero.plating .miso{animation-delay:1.55s}
+  .hero.plating .plate{animation-delay:2.1s}.hero.plating .pick{animation-delay:2.65s}.hero.plating .chop{animation-delay:3.15s}
+  .hero.plating .ita{animation:ita 2.6s 3.9s ease-out forwards;transform-box:fill-box;transform-origin:50% 60%}
+}
+@keyframes put{0%{opacity:0;transform:translateY(-34px)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes ita{0%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1.08)}22%{transform:none}70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+
+header.top .kind,header.top .logo b,header.top .today b{color:var(--o)}
+button.burger{color:var(--o)}
+.today{position:relative;overflow:visible;animation:press 2.4s ease-in-out infinite}
+a.today i{position:absolute;right:-26px;bottom:-30px;padding:0;border:0;display:block;pointer-events:none}
+.today .tap{display:block;width:40px;height:40px;transform:rotate(-28deg);animation:tap 2.4s ease-in-out infinite;transform-origin:30% 20%}
+.today::after{content:"";position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border:2px solid var(--o);border-radius:50%;opacity:0;pointer-events:none;animation:ring 2.4s ease-out infinite}
+@keyframes tap{0%,40%,100%{transform:rotate(-28deg) translate(10px,12px)}58%,64%{transform:rotate(-28deg) translate(0,0)}}
+@keyframes press{0%,56%,76%,100%{transform:none;background:#fff}62%{transform:scale(.97);background:var(--tint)}}
+@keyframes ring{0%,58%{opacity:0;transform:scale(.4)}62%{opacity:.9;transform:scale(.6)}90%,100%{opacity:0;transform:scale(1.8)}}
+@media(max-width:420px){.today{margin-right:18px}}
+.kv button.again{border-color:var(--o);color:var(--o)}@media(hover:hover){.kv button.again:hover{background:var(--o);color:#fff}}
+section.kv::before,section.weekly{background:var(--o)}
+div.follow.on-o{color:#fff}
+.nm{display:block;height:auto;fill:currentColor}
+.logo .nm{width:clamp(190px,52vw,280px);color:var(--ink)}
+header.top .logo{grid-column:1/-1;grid-row:2;justify-self:center;margin-top:22px}
+footer .logo{gap:14px}footer .logo .hy{width:96px;height:auto}
+.mini .nm{width:150px;margin-top:4px;color:var(--o)}
+section.kv::before{left:0;right:0;width:auto;top:clamp(70px,9vw,120px)}
+.hero .line .steam path{animation:steam 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.hero .line .steam path:nth-child(2){animation-delay:-.9s}.hero .line .steam path:nth-child(3){animation-delay:-1.7s}
+
+@keyframes steam{0%{opacity:0;transform:translateY(6px) scaleY(.6)}35%{opacity:1}100%{opacity:0;transform:translateY(-12px) scaleY(1.15)}}
+div.follow{color:var(--o)}
+@media(max-width:999px){div.follow{display:flex;right:0;gap:8px}.follow p{font-size:11px}}
+.mini{position:fixed;z-index:30;left:max(10px,calc(var(--gut) - 10px));top:44px;display:grid;padding:6px 10px;border-radius:6px;background:rgba(255,255,255,.92);text-decoration:none;line-height:1.3;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.mini small{font:700 10px/1.4 var(--jp);letter-spacing:.08em;color:var(--o)}.mini b{font:700 15px/1.3 var(--jp);letter-spacing:.12em;color:var(--o)}
+.is-scrolled .mini{opacity:1;visibility:visible}
+.kv .main{width:min(95%,1100px)}
+.kv .vt{left:0;right:auto;top:calc(clamp(70px,9vw,120px) + 6vw);flex-direction:column;gap:10px;align-items:flex-start}
+.kv .vt span{writing-mode:horizontal-tb;padding:6px 16px 6px var(--gut);font-size:clamp(24px,6.4vw,48px);letter-spacing:.08em}
+.kv .vt span+span{margin-top:0}
+.kv .cap{display:none}
+.kv .again{position:absolute;top:calc(clamp(70px,9vw,120px) - 62px);left:0;margin:0 0 0 var(--gut)}
+section.menu{background:var(--y);max-width:none;padding-inline:max(var(--gut),calc(50vw - 520px))}
+.menu .ttl{color:var(--ink)}.menu .note{color:var(--ink)}
+.menu .items .photo{--r:1/1;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 8px #fff}
+.menu .items .photo figcaption{left:50%;right:auto;bottom:14%;translate:-50% 0;white-space:nowrap}
+.menu .stamp{background:#fff}
+@media(min-width:760px){.menu .items .photo{width:min(100%,250px)}.menu .items .stamp{right:auto;left:min(calc(100% - 50px),210px)}}
+.menu .box{background:#fff}
+
+.today{grid-column:1/-1;justify-self:center;margin-top:14px;display:inline-flex;align-items:center;gap:12px;max-width:min(100%,460px);min-height:48px;padding:6px 16px;border:2px solid var(--o);border-radius:12px;background:#fff;text-decoration:none;color:var(--o);font:700 12px/1.5 var(--jp);letter-spacing:.08em}
+.today[hidden]{display:none}
+.today .sm{display:none}
+.today span{flex:none}
+.today b{min-width:0;color:var(--ink);font-size:16px;line-height:1.4;letter-spacing:.06em;overflow-wrap:anywhere}
+@media(max-width:359px){.today .sm{display:inline}.today{gap:8px;padding:6px 12px;line-height:1.3}.today b{font-size:15px}.today i{padding-left:8px}}
+.today i{flex:none;font-style:normal;font-size:11px;padding-left:12px;border-left:2px solid var(--o)}
+.today:hover{background:var(--tint)}
+
+html.opening{overflow:hidden}
+.opening .stage{transform:scale(.86)}
+/* 布の光沢としわ：縦のひだ */
+.gate .p::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 9%,rgba(255,250,235,.28) 13%,rgba(255,255,255,0) 17%,rgba(140,80,0,.10) 23%,rgba(255,255,255,0) 29%);
+  mix-blend-mode:soft-light}
+/* 布を細い帯に分けたもの */
+.gate .p.cut{background:none;box-shadow:none}.gate .p.cut::after{display:none}
+.gate .p.cut{clip-path:inset(-12px -300% -300% -300%)}
+.gate .ink b{top:6%!important;font-size:clamp(90px,min(24vw,22vh),250px)!important}
+@media(min-width:900px) and (min-height:561px){.gate button.come{left:83.4%}}
+.gate .ink .chick{--cw:min(190%,50vh);position:absolute;top:calc(8% + min(24vw,22vh));width:var(--cw);height:auto;max-width:none;left:calc(150% + 3px - var(--cw) / 2 - var(--j) * (100% + 3px))}
+.gate .s{position:absolute;left:0;right:0;overflow:hidden;will-change:transform}
+.gate .f{position:absolute;left:0;right:0;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 9%,rgba(255,250,235,.22) 13%,rgba(255,255,255,0) 17%,rgba(140,80,0,.08) 23%,rgba(255,255,255,0) 29%),linear-gradient(90deg,#EBA43C,#F6B957 18% 70%,#E9A23A);
+  box-shadow:inset 0 -12px 18px rgba(120,70,0,.12)}
+.gate .sh{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(90deg,rgba(110,55,0,.42),rgba(110,55,0,0) 45%,rgba(255,244,214,.35) 72%,rgba(255,244,214,0))}
+.gate .come{position:absolute;z-index:5;left:50%;top:calc(9vh + 52vh);translate:-50% 0;width:140px;height:140px;padding:0;border-radius:50%;
+  border:1px solid rgba(255,248,232,.55);background:rgba(59,42,32,.9);color:#FFF6E3;font:700 14px/1.4 var(--jp);letter-spacing:.02em;white-space:nowrap;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 28px rgba(60,30,0,.35),inset 0 0 0 6px rgba(255,248,232,.08)}
+.gate .come span{display:block;font-size:11px;letter-spacing:.1em;font-weight:500;opacity:.75;margin-top:6px}
+.gate .come:focus-visible{outline:3px solid #FFF6E3;outline-offset:4px}
+.gate.wait .come{animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 10px 28px rgba(60,30,0,.35),0 0 0 0 rgba(255,246,227,.45)}50%{box-shadow:0 10px 28px rgba(60,30,0,.35),0 0 0 14px rgba(255,246,227,0)}}
+@media(max-height:560px){.gate .come{top:auto;bottom:14px;width:104px;height:104px}}
+
+</style>
+<script>
+const DISHES = [
+  { src: 'assets/images/oodoburu.webp', name: '手作りオードブル', alt: 'ななひらチッキンの手作りオードブル', pos: '50% 50%' },
+];
+const dish = {
+  now: -1,
+  next() { // 前回の続きから、必ず違う写真にする
+    if (this.now < 0) { try { this.now = parseInt(localStorage.getItem('nanahira-dish2') ?? '-1', 10); } catch { } if (!(this.now >= -1)) this.now = -1; }
+    this.now = (this.now + 1) % DISHES.length;
+    try { localStorage.setItem('nanahira-dish2', this.now); } catch { }
+    return DISHES[this.now];
+  },
+  put(fig, d) {
+    const img = fig.querySelector('img');
+    img.src = d.src; img.style.objectPosition = d.pos; if (img.alt) img.alt = d.alt;
+    fig.querySelector('.cap').textContent = d.name;
+  }
+};
+// ▼ 今週の日替わり（正式版では、店主がスマホで更新した内容を読み込む）
+const WEEKLY = { from: '2026-12-21', to: '2026-12-27', name: '見本：唐揚げ定食', price: '', note: '内容と価格は、毎週ここに入ります。', img: 'assets/images/karaage.webp' };
+// ▼ これまでのメニュー（写真が届いたら1行ずつ足す）
+const PAST = [
+  { img: 'assets/images/tonjiru.webp', name: '豚汁定食', pos: '80% 50%' }, { img: 'assets/images/main.webp', name: 'サーモンアボカド丼' },
+  { img: 'assets/images/karaage.webp', name: '唐揚げ' }, { img: 'assets/images/karaage-bento.webp', name: '唐揚げ弁当', pos: '100% 50%' },
+  { img: 'assets/images/d-plate.webp', name: 'ななひらプレート' }, { img: 'assets/images/c-wkatsu.webp', name: 'Wカツ定食' }, { img: 'assets/images/m-teppan.webp', name: '鉄板チキン定食' },
+  { img: 'assets/images/d-choinomi.webp', name: 'ちょいのみセット' }, { img: 'assets/images/m-nanban.webp', name: 'チキン南蛮定食' }, { img: 'assets/images/t-omusubi.webp', name: 'ななひらおむすびセット' }
+];
+// ▼ 見本：更新画面で入れた内容があれば、それを表示（正式版では店主が更新したデータを読み込む）
+try {
+  const w = JSON.parse(localStorage.getItem('nanahira-weekly') || 'null');
+  if (w && w.name) Object.assign(WEEKLY, w);
+  const pp = JSON.parse(localStorage.getItem('nanahira-past') || '[]');
+  if (pp.length) { PAST.unshift(...pp); for (let n = pp.length; n > 0; n--) { const k = PAST.findIndex(p => !p.img); if (k < 0) break; PAST.splice(k, 1); } }
+  const ar = JSON.parse(localStorage.getItem('nanahira-archive') || 'null');
+  if (Array.isArray(ar)) { PAST.length = 0; PAST.push(...ar); }
+} catch (e) {}
+document.documentElement.classList.add('js');
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const first = dish.next();
+if (!calm.matches && !/^#(about|weekly|menu|takeout|order|past|seki|hibi|mise)$/.test(location.hash)) document.documentElement.classList.add('opening');
+</script>
+</head>
+<body>
+<div class="gate" role="dialog" aria-label="ななひらチッキンの入口"><div class="wall" aria-hidden="true"></div><div class="rod" aria-hidden="true"></div><button class="come" type="button">いらっしゃいませ<span>どうぞお入りください</span></button><div class="cloth" aria-hidden="true"><div class="p"><i class="loop a"></i><i class="loop c"></i><i class="loop b"></i><div class="ink"><b>ご</b></div></div><div class="p m"><i class="loop a"></i><i class="loop c"></i><i class="loop b"></i><div class="ink"><b>は</b></div></div><div class="p"><i class="loop a"></i><i class="loop c"></i><i class="loop b"></i><div class="ink"><b>ん</b></div></div></div></div>
+
+<style>
+.demo{padding:6px 20px;background:var(--ink);color:#fff;font-size:12px;line-height:1.6;text-align:center;letter-spacing:.02em}
+.top{position:absolute;z-index:10;left:0;right:0;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:26px var(--gut) 0}
+.kind{font:700 14px/1.6 var(--jp);letter-spacing:.12em;white-space:nowrap}@media(max-width:599px){.kind{font-size:11px;letter-spacing:.04em}}
+.logo{display:grid;justify-items:center;gap:8px;text-decoration:none}
+.logo i{display:grid;place-items:center;width:64px;height:46px;border:1px dashed var(--o);font:500 10px/1.3 var(--jp);font-style:normal;color:var(--sub)}
+.logo b{font:700 clamp(19px,4.4vw,26px)/1 var(--jp);letter-spacing:.14em}
+.burger{position:fixed;z-index:40;right:max(14px,calc(var(--gut) - 10px));top:44px;width:56px;height:48px;padding:0;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.burger svg{margin:auto}.burger path{transition:transform .3s;transform-box:fill-box;transform-origin:center}
+[aria-expanded=true] .a{transform:translateY(3.5px) rotate(20deg)}[aria-expanded=true] .c{transform:translateY(-3.5px) rotate(-20deg)}
+.is-scrolled .burger{background:rgba(255,255,255,.9);border-radius:6px}
+.gnav{position:fixed;z-index:35;inset:0;display:grid;place-content:center;background:var(--y);visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s;padding:80px var(--gut);text-align:center}
+.gnav.open{visibility:visible;opacity:1}
+.gnav a{display:grid;justify-items:center;min-height:62px;padding:8px 0;text-decoration:none;font:700 19px/1.4 var(--jp);letter-spacing:.14em}.gnav a span{font:600 11px/1.4 var(--en);letter-spacing:.16em;color:var(--sub)}
+.gnav .sns{display:flex;justify-content:center;gap:18px;margin-top:26px}.gnav .sns a{min-height:44px;width:44px;place-items:center}
+html:not(.js) .burger,html:not(.js) .gnav{display:none}
+.follow{position:fixed;z-index:20;right:22px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;align-items:center;gap:16px;color:var(--o)}
+.follow p{writing-mode:vertical-rl;font:600 12px/1 var(--en);letter-spacing:.2em}.follow a{display:grid;place-items:center;width:44px;height:44px}.follow .ic{width:22px;height:22px}
+@media(min-width:1000px){.follow{display:flex}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="nm" d="M330 483C317 481 298 477 282 472C261 466 234 448 222 435C219 431 209 409 206 400C202 389 204 378 211 374C213 373 218 370 222 368C226 365 232 362 234 360C239 358 240 357 242 350C245 340 245 340 257 337C288 329 299 327 322 322C344 317 346 317 348 306C349 302 355 283 359 271C365 256 385 217 390 211C393 209 403 205 407 205C411 205 415 208 415 211C415 212 417 215 418 217C420 219 422 223 423 226C426 238 426 238 430 240C440 243 441 248 436 262C430 276 426 290 426 296L426 300L429 301C433 301 460 297 479 293C484 292 491 292 495 292L503 292L507 296C510 298 513 300 514 301C519 304 520 311 515 317C512 321 512 323 517 323C524 325 525 326 527 329C529 332 529 333 528 335C525 341 522 342 512 343C501 344 500 344 500 348C500 352 503 353 512 354C518 355 519 355 524 360C528 362 530 365 531 367C531 369 529 375 526 375C523 376 512 378 502 379C498 379 488 380 480 381C473 381 461 382 454 383C447 384 438 384 434 385C430 385 423 386 418 387C410 387 409 388 408 389C405 392 404 406 404 423C404 439 403 443 398 446C396 447 395 447 392 446C389 445 385 444 383 444C380 443 376 441 374 439C371 436 369 435 365 435C358 435 357 438 362 444C366 449 366 451 362 459C359 466 359 466 362 469C366 474 366 476 364 480C360 485 355 486 330 483ZM830 483C816 481 796 477 781 472C765 467 744 455 729 442C722 436 722 435 715 421C704 399 702 389 706 380C708 377 710 375 713 373C715 372 720 369 724 367C727 364 733 361 735 360C739 358 740 357 742 350C745 340 745 340 759 337C796 327 803 325 811 324C826 321 840 318 842 317C845 315 846 312 850 299C857 275 869 248 882 224C890 211 891 210 898 207C907 203 911 204 914 210C915 213 918 216 920 219C921 221 923 225 923 227C925 236 926 237 932 240C936 242 938 243 939 246C940 250 940 251 935 263C932 271 929 280 926 292C924 299 925 301 930 301C934 301 953 298 976 294C983 293 992 292 996 292C1003 292 1003 292 1007 295C1009 297 1012 300 1013 301C1019 304 1020 310 1015 317C1012 321 1013 323 1018 324C1029 326 1032 334 1024 340C1022 342 1019 342 1012 343C1001 344 1000 344 1000 349C1000 352 1005 354 1011 354C1018 354 1020 355 1026 361C1031 366 1032 368 1029 372C1027 376 1023 377 1008 378C1000 379 988 380 980 381C973 381 961 382 954 383C947 384 937 384 934 385C930 385 923 386 918 387C914 387 909 388 909 388C906 391 904 400 904 430C903 441 903 441 900 444C896 448 895 448 888 445C885 444 881 443 881 443C880 443 877 441 874 439C870 436 869 435 865 435C858 435 857 438 862 444C866 449 866 451 863 458C859 465 859 465 863 471L866 475L864 479C861 485 856 486 830 483ZM2851 480C2849 477 2848 473 2850 468C2852 464 2852 456 2851 455C2850 455 2848 457 2846 459C2841 464 2836 465 2832 461C2829 457 2829 453 2834 442C2837 432 2837 431 2834 426C2831 423 2832 419 2834 413C2836 409 2836 406 2836 403C2835 398 2836 395 2840 380C2845 365 2846 363 2848 356C2849 352 2851 346 2852 342C2853 339 2855 333 2856 330C2857 326 2861 312 2865 299C2870 286 2875 269 2877 263C2879 257 2881 249 2882 246C2883 243 2887 232 2890 221C2898 196 2906 170 2909 162C2911 159 2915 146 2920 134C2930 106 2932 104 2939 107C2943 109 2943 112 2943 120C2943 125 2943 126 2945 128C2948 129 2948 129 2953 127C2957 125 2958 125 2961 126C2966 129 2967 135 2964 142C2963 146 2963 153 2964 153C2965 154 2968 152 2970 149C2975 144 2977 144 2984 147C2988 150 2989 150 2994 149C2999 149 3000 149 3002 152C3006 156 3006 158 3000 170C2998 176 2996 182 2996 182C2996 183 2998 186 3000 189C3003 191 3005 195 3006 197C3007 200 3006 202 2986 241C2967 276 2932 344 2926 355C2923 361 2920 366 2920 366C2917 370 2888 429 2868 473C2867 477 2864 480 2863 481C2859 484 2854 483 2851 480ZM3286 480C3285 479 3284 476 3283 475C3282 473 3281 471 3278 470C3275 469 3273 467 3271 465C3269 461 3269 461 3262 461C3255 460 3254 457 3252 434C3251 426 3250 415 3250 408C3248 391 3245 365 3245 355C3244 351 3243 336 3242 322C3241 308 3240 292 3239 287C3239 278 3238 276 3237 274L3234 272L3224 273C3219 274 3210 276 3204 277C3198 278 3188 280 3181 281C3174 282 3164 284 3158 285C3153 286 3143 288 3136 289C3115 293 3098 296 3091 298C3087 298 3081 299 3078 299C3073 299 3073 299 3070 297C3067 293 3067 288 3070 285C3072 282 3072 281 3072 276C3071 268 3072 266 3076 264C3081 262 3083 260 3083 254C3083 248 3086 245 3093 245C3096 245 3099 244 3101 244C3102 242 3102 242 3100 238C3096 234 3096 229 3099 226C3101 224 3102 224 3130 221C3152 219 3174 216 3186 214C3193 213 3201 212 3204 211C3215 210 3227 208 3229 206C3231 205 3231 204 3229 186C3228 181 3227 170 3226 160C3224 141 3223 139 3221 138C3219 137 3211 137 3190 141C3183 142 3173 144 3166 145C3159 146 3148 148 3141 149C3125 152 3122 151 3116 146C3112 142 3111 142 3108 142C3095 144 3090 144 3087 142C3083 139 3078 131 3078 128C3078 126 3077 124 3076 123C3075 122 3072 120 3071 119C3065 114 3068 106 3076 103C3078 103 3080 101 3082 99C3086 93 3086 92 3099 90C3105 89 3115 87 3120 86C3144 81 3148 81 3151 80C3153 80 3161 79 3168 78C3204 73 3211 72 3213 70L3215 68L3214 54C3211 36 3210 25 3210 24C3210 23 3228 23 3251 23L3292 23L3293 35C3294 41 3294 49 3295 52C3296 62 3295 62 3313 60C3321 60 3333 58 3340 58C3352 56 3383 53 3412 51C3429 50 3432 51 3432 59C3432 63 3430 65 3425 67C3420 69 3418 73 3420 76C3421 78 3422 78 3426 77C3434 76 3439 80 3439 86C3439 90 3436 93 3429 95C3424 96 3417 99 3417 101C3417 101 3419 103 3422 103C3428 105 3431 108 3431 111C3431 119 3427 121 3409 121C3392 121 3339 124 3328 125C3323 125 3316 126 3312 127C3299 128 3299 129 3301 152C3302 157 3302 169 3303 177C3304 197 3304 196 3315 196C3319 195 3326 195 3331 194C3360 188 3409 183 3414 184C3418 185 3420 190 3419 196C3417 202 3418 203 3427 203C3434 203 3434 203 3437 206C3440 208 3440 210 3440 214C3440 222 3441 222 3450 222C3459 221 3478 220 3484 220C3491 220 3494 225 3492 231C3490 235 3490 235 3436 243C3429 244 3417 246 3409 247C3395 249 3382 251 3349 255C3318 259 3313 260 3312 260C3309 262 3308 266 3310 279C3310 285 3312 299 3313 310C3314 321 3316 335 3317 342C3317 349 3318 361 3319 368C3320 375 3320 386 3321 392C3323 415 3323 433 3322 438C3321 440 3319 445 3318 449C3316 461 3313 465 3307 465C3303 465 3301 467 3300 473C3300 477 3299 479 3297 480C3294 483 3289 483 3286 480ZM1976 474C1975 473 1973 470 1972 468C1969 463 1966 462 1955 463C1948 463 1947 463 1944 460C1942 459 1941 457 1941 456C1941 455 1940 454 1940 452C1938 451 1938 451 1934 452C1931 454 1929 454 1927 454C1919 452 1920 452 1914 457C1908 463 1907 463 1901 459C1897 456 1896 456 1889 455L1882 455L1874 463C1863 475 1861 475 1847 464C1845 462 1844 460 1844 456C1842 447 1838 445 1831 452C1825 457 1819 459 1816 458C1811 456 1809 450 1811 445C1812 444 1826 429 1842 413C1877 377 1886 366 1901 345C1915 323 1920 312 1920 300C1920 287 1910 278 1891 274C1880 272 1854 270 1846 272C1843 273 1835 274 1829 274C1815 276 1785 283 1770 289C1764 291 1757 293 1754 294C1741 299 1717 310 1714 313C1713 315 1712 317 1712 330C1712 343 1711 344 1709 346C1703 353 1695 349 1693 337C1692 331 1691 330 1686 327C1683 326 1681 325 1680 324C1678 321 1675 322 1672 324C1667 327 1665 327 1661 323C1657 321 1655 321 1651 320C1646 320 1645 320 1642 318C1638 314 1636 314 1631 318C1626 321 1625 322 1621 319C1615 317 1613 310 1612 293C1611 276 1611 272 1616 237C1617 231 1622 212 1626 196C1628 191 1634 176 1642 158C1643 155 1662 123 1664 120C1667 116 1674 115 1681 117C1684 118 1687 119 1690 120C1696 122 1698 124 1698 129C1698 135 1700 137 1703 135C1713 128 1712 128 1721 128C1728 128 1730 128 1736 125C1742 122 1743 122 1746 123C1753 126 1754 132 1747 148C1737 174 1728 207 1721 244C1719 256 1719 259 1722 260C1722 261 1731 258 1741 255C1763 248 1771 246 1796 239C1808 236 1808 236 1842 230C1848 229 1858 228 1865 227C1872 227 1882 226 1887 226C1895 225 1901 225 1913 227C1962 231 1993 247 2012 276C2017 283 2020 289 2024 302C2027 314 2028 341 2025 356C2024 363 2023 370 2023 372C2022 374 2021 379 2020 382C2020 384 2018 392 2016 398C2009 422 1990 470 1985 474C1982 476 1979 477 1976 474ZM2310 472C2308 470 2304 468 2302 468C2297 466 2294 464 2293 458C2292 454 2291 451 2289 449C2287 448 2285 445 2284 444C2282 440 2280 440 2277 445C2273 450 2270 452 2266 450C2260 447 2259 441 2262 420C2263 412 2265 400 2266 392C2267 385 2269 373 2270 366C2274 341 2275 332 2275 326C2277 315 2280 281 2282 269C2282 262 2283 252 2284 246L2284 236L2281 235C2278 234 2260 235 2242 237C2237 238 2225 238 2216 239C2206 240 2196 240 2193 241C2190 241 2184 242 2180 242C2171 243 2148 247 2136 249C2127 251 2115 251 2112 251C2110 250 2107 248 2105 246L2101 243L2093 243C2080 245 2080 244 2077 242C2074 238 2074 235 2077 227C2079 222 2079 221 2078 218C2077 216 2077 213 2076 210C2076 203 2073 204 2130 194C2137 193 2147 191 2152 190C2158 189 2165 188 2167 188C2169 187 2175 186 2178 186C2182 185 2193 183 2202 182C2229 179 2250 176 2259 175C2264 174 2272 173 2278 172C2294 171 2292 175 2298 128C2302 92 2304 85 2307 84C2310 83 2309 80 2306 79C2305 79 2300 80 2295 81C2284 83 2271 86 2256 89C2243 92 2238 93 2202 103C2180 109 2173 111 2170 111C2168 110 2164 110 2161 109C2157 109 2153 107 2150 105C2147 103 2144 102 2142 102C2138 102 2133 98 2132 93C2132 89 2135 85 2143 82C2149 80 2150 79 2151 73C2152 68 2156 65 2163 63C2168 61 2172 59 2175 57C2179 53 2184 51 2208 42C2214 39 2228 34 2238 30L2257 23L2359 23L2462 23L2464 26C2465 27 2465 29 2465 33C2464 39 2465 40 2475 40C2481 40 2482 40 2485 42C2488 46 2488 51 2485 54C2482 57 2481 57 2458 60C2423 63 2412 64 2393 67C2334 74 2332 74 2335 81C2337 85 2342 85 2347 82C2351 79 2355 78 2359 81C2361 82 2364 82 2368 81C2377 80 2380 85 2379 97C2379 102 2379 102 2382 106C2384 108 2386 111 2387 112C2387 115 2384 134 2380 149C2379 156 2379 160 2381 162C2382 164 2385 164 2405 162C2410 161 2421 161 2430 160C2439 159 2451 159 2456 158C2461 157 2478 157 2492 156C2507 155 2523 155 2528 154C2542 153 2547 157 2547 167C2547 170 2547 174 2548 176C2550 186 2551 190 2551 194C2551 200 2553 202 2558 202C2567 202 2575 206 2575 211C2575 215 2572 218 2565 220C2560 221 2557 223 2554 225C2551 228 2549 229 2546 229C2543 230 2503 230 2455 230C2395 231 2369 231 2367 232C2364 233 2364 232 2357 282C2356 289 2354 301 2353 308C2352 315 2350 327 2349 334C2348 342 2346 355 2344 363C2343 371 2341 382 2340 387C2337 405 2331 439 2328 448C2328 450 2326 456 2325 461C2324 466 2322 472 2321 473C2319 476 2314 476 2310 472ZM1188 456C1185 456 1176 454 1168 452C1151 449 1147 448 1137 443C1120 434 1108 419 1100 398C1095 383 1092 358 1094 342C1095 336 1096 328 1097 324C1099 312 1102 293 1106 282C1107 279 1108 275 1108 274C1109 268 1114 253 1116 248C1117 245 1120 238 1121 234C1123 229 1128 218 1131 211C1135 204 1140 192 1144 185C1152 167 1163 148 1179 121C1181 118 1183 114 1183 113C1183 110 1179 108 1171 107C1161 106 1145 101 1134 96C1115 86 1106 76 1099 57C1096 47 1096 45 1103 36C1106 32 1110 27 1111 26L1112 23L1127 23C1140 23 1144 23 1149 25C1160 28 1189 34 1202 36C1207 37 1214 38 1216 38C1219 39 1231 39 1245 39C1267 40 1269 40 1271 41C1274 44 1274 49 1273 55C1271 58 1271 61 1271 64C1272 69 1271 72 1265 78C1259 85 1259 86 1263 91C1271 100 1267 105 1251 109C1245 110 1239 111 1238 112C1237 113 1213 154 1209 162C1198 185 1181 229 1177 248C1176 251 1174 258 1173 262C1172 266 1171 272 1171 275C1170 278 1169 284 1168 288C1163 318 1165 352 1174 371C1175 374 1176 376 1176 377C1176 377 1182 385 1185 389C1189 393 1192 393 1210 388C1217 386 1225 384 1228 384C1231 383 1237 381 1244 378C1245 378 1252 374 1259 371C1277 363 1303 349 1323 335C1339 325 1340 324 1358 304C1369 293 1383 278 1390 270C1405 251 1408 250 1414 256C1419 260 1418 262 1409 276C1406 282 1405 284 1408 287C1411 290 1412 293 1412 297C1412 299 1413 303 1414 305C1417 309 1417 310 1414 317C1412 321 1411 323 1412 327C1412 333 1412 333 1408 339C1406 342 1402 347 1399 350C1395 355 1392 359 1392 360C1392 361 1394 363 1396 365C1398 367 1400 370 1400 371C1400 374 1397 380 1393 382C1392 383 1382 389 1372 396C1348 413 1312 432 1289 441C1276 447 1252 453 1240 455C1235 456 1229 457 1225 457C1216 458 1194 458 1188 456ZM3633 454C3631 453 3628 448 3628 445C3628 440 3626 441 3612 447C3605 451 3597 454 3596 454C3592 454 3589 451 3588 446C3588 440 3586 438 3583 435C3579 433 3577 432 3570 433C3564 434 3561 432 3559 426C3558 423 3557 421 3553 420C3548 418 3547 416 3547 408C3547 403 3547 402 3544 399C3540 395 3539 392 3541 387C3541 387 3544 385 3547 383C3551 382 3554 380 3555 379C3556 378 3558 376 3560 375C3564 373 3565 371 3565 368C3565 364 3568 360 3571 359C3573 358 3581 355 3588 352C3596 349 3608 344 3614 342C3621 339 3629 336 3633 334C3637 333 3642 331 3644 330C3646 329 3652 327 3656 326C3663 323 3673 319 3688 312C3695 309 3710 303 3722 298C3763 280 3773 276 3782 272C3787 270 3798 264 3806 260C3836 247 3872 228 3914 204C3925 197 3934 192 3960 175C3970 170 3974 170 3977 175C3979 179 3978 183 3975 186C3972 189 3971 193 3973 193C3973 193 3975 192 3977 190C3982 186 3987 185 3996 188C4005 190 4007 192 4007 198C4007 202 4005 205 3997 212C3990 219 3989 222 3994 224C3998 225 4001 229 4001 232C4001 237 3986 248 3949 269C3927 281 3924 283 3920 288C3917 293 3914 294 3900 302C3854 327 3843 333 3836 337C3831 340 3816 348 3803 356C3778 370 3769 376 3687 425C3631 458 3636 456 3633 454ZM341 421C342 419 342 419 341 413C341 409 340 405 340 403C340 398 338 396 334 396C330 396 297 400 296 401C294 401 295 405 297 406C300 409 316 416 325 419C330 420 335 421 336 422C337 422 339 422 341 421ZM841 420C842 419 842 418 841 413C841 409 840 405 840 403C840 399 839 397 837 396C835 395 833 395 800 400C796 400 795 401 795 403C795 406 796 406 804 410C814 415 822 418 832 420C839 422 840 422 841 420ZM1474 358C1468 354 1453 331 1442 311C1437 300 1428 277 1428 274C1428 273 1427 270 1426 268C1425 262 1421 248 1420 242C1416 223 1413 183 1415 159C1417 131 1419 126 1427 122C1432 119 1432 119 1435 111C1438 106 1438 105 1442 104C1446 103 1446 103 1451 105C1457 108 1461 109 1467 107C1475 103 1478 107 1481 124C1482 131 1484 139 1484 142C1485 144 1486 148 1486 150C1490 166 1500 197 1510 220C1524 252 1527 258 1540 281C1546 291 1551 301 1551 302C1551 304 1548 308 1545 309C1543 309 1540 308 1536 307C1528 303 1528 303 1528 309C1528 317 1525 319 1517 320C1510 320 1510 320 1508 325C1507 330 1504 333 1499 334C1496 335 1495 338 1496 343C1498 348 1496 351 1488 356C1482 360 1479 361 1474 358ZM661 324C658 321 656 315 656 310C656 307 656 305 655 304C654 302 649 302 643 305C637 308 633 308 629 304C624 301 616 301 609 306C602 311 596 310 593 303C592 300 593 293 599 275C602 263 604 257 606 250C615 219 623 197 632 177C635 171 636 167 634 166C632 165 631 165 604 174C590 178 578 181 577 181C574 181 569 177 569 174C569 170 569 169 573 165C576 161 576 160 577 153C578 148 580 142 581 139C582 135 582 133 581 131C580 128 580 125 581 120L581 112L587 107C595 100 596 99 610 96C622 94 643 89 667 84C672 83 677 82 678 81C679 80 686 71 692 61C698 51 707 38 711 33L719 23L750 23L782 23L779 28C778 31 774 40 771 47C761 66 762 68 775 66C780 65 788 64 793 63C802 63 803 63 807 65C810 67 813 68 815 68C817 68 819 69 821 71C824 74 825 76 822 84C822 86 822 87 826 89C832 93 834 98 832 104C832 106 831 109 831 110C831 114 828 118 824 118C820 119 800 124 791 126C781 128 757 133 748 135C743 136 737 138 734 139C729 140 728 141 726 146C723 154 715 178 713 186C708 204 707 207 705 214C704 219 702 227 701 232C696 256 695 260 693 268C692 272 691 278 690 281C689 284 688 290 686 293C684 299 684 300 685 307C687 317 685 319 672 323C662 327 663 326 661 324ZM160 324C158 321 156 315 156 310C156 308 156 305 155 304C154 302 148 303 143 305C137 308 133 308 130 305C127 303 119 301 115 302C113 303 111 304 108 306C101 312 93 308 93 300C93 297 97 281 102 264C103 260 105 254 106 250C111 233 112 228 116 217C121 203 128 186 132 178C135 171 136 167 134 166C132 165 125 167 104 174C77 182 76 182 71 179C68 175 68 171 72 165C76 161 76 160 78 152C78 147 80 142 81 139C82 136 82 134 81 131C80 128 80 124 81 120L81 112L87 106C94 100 98 99 112 96C120 94 132 92 152 87C158 86 166 84 170 84C179 82 180 82 195 55C199 49 206 40 210 34L219 23L250 23C274 23 281 23 281 24C281 25 277 33 273 42C261 66 261 68 275 66C279 65 287 64 293 63C302 63 303 63 308 65C310 67 314 68 316 68C323 70 325 74 322 84C322 86 322 87 326 89C332 93 334 98 332 104C332 106 331 109 331 110C331 114 328 118 324 118C322 119 317 120 312 121C307 122 299 124 294 125C288 126 281 128 278 128C274 129 265 131 257 133C240 137 229 140 229 141C228 142 222 158 218 170C215 179 213 187 209 200C208 205 206 211 205 213C205 215 203 221 203 224C201 232 198 244 195 259C194 264 192 272 191 277C190 282 188 289 187 293C184 299 184 300 185 306C186 309 186 312 186 313C186 320 164 328 160 324ZM2690 317C2686 315 2683 314 2679 314C2674 314 2672 313 2670 312C2668 310 2665 310 2662 310C2655 310 2652 308 2651 303C2651 301 2650 287 2650 272C2649 233 2647 199 2642 164C2641 156 2640 146 2640 143L2640 136L2645 130C2650 126 2651 125 2656 124C2663 123 2669 123 2672 124C2676 126 2685 137 2687 142C2688 146 2689 147 2693 148C2697 149 2701 153 2701 156C2702 158 2713 205 2716 222C2717 225 2718 230 2718 232C2719 235 2720 241 2721 246C2724 268 2727 287 2727 291C2728 297 2725 301 2716 305C2711 307 2710 309 2709 312C2707 317 2705 318 2700 319C2697 319 2694 318 2690 317ZM2786 301C2784 300 2781 299 2780 298C2775 297 2773 293 2768 275C2768 272 2767 268 2766 266C2765 261 2762 246 2758 226C2757 219 2755 210 2754 205C2753 200 2751 191 2750 184C2749 178 2747 169 2746 164C2739 129 2739 126 2742 121C2744 120 2746 116 2747 114C2747 112 2749 110 2750 109C2753 107 2759 108 2762 110C2763 111 2766 112 2768 113C2769 113 2773 115 2777 117C2780 118 2784 120 2785 120C2786 120 2788 122 2790 123C2792 125 2795 127 2797 128C2803 130 2805 132 2807 143C2808 148 2810 157 2811 162C2813 172 2816 184 2819 198C2821 208 2824 218 2829 242C2837 275 2837 275 2835 280C2834 282 2833 286 2833 288C2832 292 2830 293 2822 298C2813 303 2813 303 2808 300C2803 296 2802 296 2798 300C2794 304 2790 304 2786 301ZM478 204C475 203 460 190 444 176C428 162 411 148 407 144C403 140 399 136 398 135C394 129 398 116 405 113C407 111 410 109 413 106C419 101 421 100 429 100C434 100 437 99 440 97C443 96 447 95 449 95C453 95 455 94 458 92C462 89 466 88 470 91C471 92 483 103 496 116C509 128 525 144 531 150L543 162L543 172C543 177 543 182 542 183C541 185 536 187 532 187C522 184 518 186 516 194C514 203 508 205 502 200C497 197 497 197 492 202C486 207 483 208 478 204ZM978 204C975 203 960 190 944 176C928 162 911 148 907 144C898 136 896 133 897 127C897 121 901 115 905 112C907 111 911 108 914 106C920 101 920 100 931 100C936 99 939 99 940 98C941 96 944 95 948 95C953 95 955 94 958 92C962 89 966 88 970 91C971 92 983 103 996 116C1009 128 1025 144 1031 150L1044 162L1043 172C1043 177 1042 182 1042 183C1041 185 1036 187 1032 187C1022 184 1018 186 1016 194C1014 203 1008 205 1002 200C997 197 997 197 992 202C986 207 983 208 978 204ZM3660 151C3623 132 3560 97 3556 93C3552 90 3552 87 3554 82C3558 76 3558 75 3554 71C3551 66 3551 60 3555 56C3557 54 3559 51 3560 50C3560 46 3563 44 3571 42C3579 41 3580 41 3584 42C3587 43 3590 44 3591 44C3593 44 3598 46 3603 48C3608 50 3614 52 3615 52C3617 52 3627 57 3638 62C3682 84 3701 93 3701 94C3702 95 3702 97 3702 99C3702 103 3700 105 3693 109C3689 111 3687 112 3685 116C3684 119 3682 122 3680 123C3675 126 3674 129 3674 139L3675 148L3672 151C3668 155 3667 155 3660 151ZM1821 94C1819 93 1815 93 1812 93C1809 93 1806 92 1803 91C1792 86 1776 77 1768 72C1752 60 1733 39 1728 27L1726 23L1786 23L1847 23L1860 30C1867 33 1873 37 1875 38C1880 43 1880 49 1875 61C1873 63 1872 68 1871 70C1871 73 1870 75 1868 77C1865 80 1865 80 1860 79C1849 78 1849 78 1846 83C1845 86 1844 88 1843 89C1842 90 1825 95 1825 95C1825 95 1823 94 1821 94Z"/></defs></svg>
+<button class="burger" type="button" aria-expanded="false" aria-controls="gnav" aria-label="メニューを開く"><svg width="50" height="20" viewBox="0 0 50 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="a" d="M0 6.5h50"/><path class="c" d="M0 13.5h50"/></svg></button>
+<nav class="gnav" id="gnav" aria-label="ページ内メニュー"><ul>
+<li><a href="#about">お店<span>about</span></a></li><li><a href="#menu">おしながき<span>menu</span></a></li><li><a href="#weekly">今週の日替わり<span>weekly</span></a></li><li><a href="#takeout">お持ち帰り<span>takeout</span></a></li><li><a href="#order">大口注文<span>order</span></a></li><li><a href="#seki">お席<span>seats</span></a></li><li><a href="#hibi">日々のこと<span>instagram</span></a></li><li><a href="#mise">お店の情報<span>shop information</span></a></li></ul>
+<div class="sns"><a href="https://www.instagram.com/nanahira.ube/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg></a><a href="tel:0836399919" aria-label="電話"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg></a></div></nav>
+<a class="mini" href="#top" aria-label="ななひらチッキン（ページの先頭へ）"><small>鶏料理と定食</small><b>ななひらチッキン</b></a>
+<div class="follow"><p>Follow us</p><a href="https://www.instagram.com/nanahira.ube/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg></a></div>
+<div class="stage">
+<header class="top"><p class="kind">鶏料理と定食</p>
+  <a class="logo" href="#top"><b>ななひらチッキン</b></a><a class="today" id="today" href="#weekly" hidden><span>今週の<br class="sm">日替わり</span><b id="todayName"></b><i aria-hidden="true"><svg class="tap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 13V5.2a1.5 1.5 0 0 1 3 0V10.5"/><path d="M12.5 10.2a1.5 1.5 0 0 1 3 0v1.3"/><path d="M15.5 11.2a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-4-2l-2.9-3.9a1.5 1.5 0 0 1 2.3-1.9L9.5 15"/><path class="rp" d="M6.6 5.2L5.2 3.8M15.4 5.2l1.4-1.4M5.8 8H3.8"/></svg></i><span class="sr">タップすると今週の日替わりへ</span></a><p class="open" id="openNow" hidden><i></i><b></b><span></span></p></header>
+<main id="top">
+
+<style>
+.hero{position:relative;height:max(600px,min(100svh - 34px,940px));display:grid;place-items:center;color:var(--o)}
+.hero .line{width:min(300px,62vw);margin-top:60px}
+.tag{position:absolute;font:700 14px/1.6 var(--jp);letter-spacing:.16em;color:var(--o)}
+.tag.l{left:var(--gut);bottom:38px;writing-mode:vertical-rl}.tag.r{right:var(--gut);bottom:38px}@media(max-width:699px){.tag.r{writing-mode:vertical-rl;right:var(--gut)}}
+.scroll{position:absolute;left:50%;bottom:0;display:grid;justify-items:center;gap:10px;transform:translateX(-50%);font:600 12px/1 var(--en);letter-spacing:.14em;color:var(--o)}
+.scroll::after{content:"";width:1px;height:56px;background:linear-gradient(var(--o) 50%,transparent 0) 0 0/1px 200% no-repeat;animation:drip 2.4s infinite}
+@keyframes drip{from{background-position:0 100%}to{background-position:0 -100%}}
+</style>
+<section class="hero"><h1 class="sr">ななひらチッキン｜宇部のごはん屋さん</h1>
+  <svg class="line" viewBox="0 0 400 480" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M20 20H380"/><g class="pn p0"><path d="M36 26V152Q91 158 146 152V26"/><path d="M50 20v14M91 20v14M132 20v14" stroke-width="7"/><text x="91" y="106" fill="currentColor" stroke="none" font-family="Zen Maru Gothic,sans-serif" font-weight="700" font-size="46" text-anchor="middle">ご</text></g><g class="pn p1"><path d="M146 26V152Q200 158 254 152V26"/><path d="M160 20v14M200 20v14M240 20v14" stroke-width="7"/><text x="200" y="106" fill="currentColor" stroke="none" font-family="Zen Maru Gothic,sans-serif" font-weight="700" font-size="46" text-anchor="middle">は</text></g><g class="pn p2"><path d="M254 26V152Q309 158 364 152V26"/><path d="M268 20v14M309 20v14M350 20v14" stroke-width="7"/><text x="309" y="106" fill="currentColor" stroke="none" font-family="Zen Maru Gothic,sans-serif" font-weight="700" font-size="46" text-anchor="middle">ん</text></g><g class="tray"><rect x="30" y="200" width="340" height="210" rx="20"/></g><g class="it rice"><g transform="translate(104 326) scale(1.2) translate(-100 -330)">
+<g class="steam"><path d="M92 286q-4-5 0-10t0-10"/><path d="M110 282q-4-5 0-10t0-10"/></g>
+<path d="M50 328Q52 308 72 304Q80 288 100 292Q118 284 130 300Q150 306 152 328"/>
+<path d="M78 314l7 2M102 302l7-1M120 316l6 3M92 322l6 1"/>
+<path d="M44 328Q100 344 156 328"/><path d="M44 328Q48 368 100 370Q152 368 156 328"/><path d="M82 370l2 8h32l2-8"/></g></g><g class="it miso"><g transform="translate(200 262) scale(1.22) translate(-200 -262)">
+<g class="steam"><path d="M186 232q-5-6 0-12t0-12"/><path d="M200 228q-5-6 0-12t0-12"/><path d="M214 232q-5-6 0-12t0-12"/></g>
+<ellipse cx="200" cy="248" rx="48" ry="13"/><ellipse cx="200" cy="250" rx="40" ry="8.5"/>
+<path d="M152 248Q156 284 200 286Q244 284 248 248"/><path d="M186 286l2 7h24l2-7"/>
+<path d="M178 249l8-3 8 3-8 3z"/><path d="M206 250q4-5 8 0t8 0"/><circle cx="196" cy="254" r="2.5"/><circle cx="226" cy="246" r="2.5"/></g></g><g class="it plate"><g transform="translate(270 336) scale(1.16) translate(-286 -322)">
+<ellipse cx="286" cy="322" rx="74" ry="30"/><path d="M219 326q67 26 134 0"/>
+<path d="M240 306l10 6M246 300l12 6M332 302l-10 6M336 310l-12 4"/>
+<g fill="#fff"><path d="M268 314C265 294 279 284 294 287C310 285 316 301 312 316C302 324 276 324 268 314Z"/>
+<path d="M236 326C232 308 246 296 263 300C280 297 288 313 284 328C274 337 246 337 236 326Z"/>
+<path d="M292 330C288 313 301 302 316 305C331 304 337 319 331 332C323 340 300 340 292 330Z"/></g>
+<path d="M252 312q6-4 11 2M286 298q6-4 11 2M310 316q6-3 10 3"/>
+<g class="steam"><path d="M254 290q-4-4 0-8t0-8"/><path d="M296 278q-4-4 0-8t0-8"/><path d="M322 292q-4-4 0-8t0-8"/></g></g></g><g class="it pick"><g transform="translate(314 250) scale(1.3) translate(-316 -236)">
+<ellipse cx="316" cy="236" rx="32" ry="10"/><path d="M284 236q2 11 32 13q30-2 32-13"/>
+<path d="M290 238q9-20 22 0zM304 235q10-24 24 0zM320 238q9-19 21 0z"/><path d="M300 236q5-8 11 0M315 232q5-9 11 0"/></g></g><g class="it chop"><path d="M112 394L288 392M112 402L288 400"/></g><text class="ita" display="none" x="207.7" y="464" text-anchor="middle" fill="currentColor" stroke="none" font-family="Yusei Magic,Zen Maru Gothic,sans-serif" font-size="40">いただきます！</text></svg>
+  <p class="tag l">＃今日もななひらごはん</p><p class="tag r">＃宇部の街のごはん屋さん</p>
+  <p class="scroll" aria-hidden="true">Scroll</p>
+</section>
+
+<style>
+.kv{position:relative;padding-top:clamp(70px,9vw,120px)}
+.kv::before{content:"";position:absolute;right:0;top:clamp(130px,16vw,210px);bottom:-60px;width:72%;background:var(--y)}
+.kv .main{position:relative;--r:4/3;width:min(88%,980px)}
+.vt{position:absolute;z-index:2;right:calc(max(12%,100% - 980px) + 16px);top:calc(clamp(70px,9vw,120px) + 30px);display:flex;flex-direction:row-reverse;gap:10px;align-items:flex-start}
+.vt span{writing-mode:vertical-rl;padding:12px 8px;background:#fff;font:700 clamp(19px,4.2vw,30px)/1 var(--jp);letter-spacing:.14em}
+.vt span+span{margin-top:40px}
+.kv .cap{position:absolute;left:0;bottom:0;padding:3px 12px;background:#fff;font-size:12px}
+.again{position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;min-height:46px;margin:22px 0 0 var(--gut);padding:6px 18px;border:1px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 14px/1.4 var(--jp);letter-spacing:.06em;cursor:pointer}
+.again svg{width:20px;height:20px}
+@media(hover:hover){.again:hover{background:var(--ink);color:#fff}}
+html:not(.js) .again{display:none}
+</style>
+<section class="kv" aria-label="今日のごはん">
+  <figure class="photo main"><img src="assets/images/oodoburu.webp" alt="ななひらチッキンの手作りオードブル"><span class="cap" aria-live="polite">手作りオードブル</span></figure>
+  <p class="vt" aria-hidden="true"><span>外でも、家でも、</span><span>ななひらごはん。</span></p>
+  <button class="again" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20M4 4v13q2.500 1 5 0V4M9.500 4v14q2.500 1 5 0V4M15 4v13q2.500 1 5 0V4"/></svg>もう一度くぐる</button>
+  <a class="more" href="#order" style="position:relative;z-index:2;margin:10px 0 0 var(--gut)">お弁当・オードブル、承ります</a>
+</section>
+
+<style>
+.weekly{background:var(--y)}
+.wk2{display:grid;gap:30px;align-items:center}
+.wk2 .photo{--r:4/3;background:#fff}
+.wk2 .when{font:600 clamp(17px,4vw,24px)/1.4 var(--en);letter-spacing:.02em}
+.wk2 h3{font:700 clamp(22px,5vw,32px)/1.5 var(--jp);letter-spacing:.08em;margin:10px 0 6px}
+.wk2 .price{margin:0}.wk2 .nt{font-size:14px;margin-top:8px}
+.weekly .ttl{color:var(--ink)}
+.badge{display:inline-block;padding:2px 10px;background:var(--ink);color:#fff;font:700 12px/1.6 var(--jp);letter-spacing:.1em;margin-bottom:12px}
+@media(min-width:860px){.wk2{grid-template-columns:1.1fr .9fr;gap:70px}}
+</style>
+<section class="sec wrap weekly" id="weekly" style="margin-top:60px">
+  <h2 class="ttl">weekly</h2>
+  <div class="wk2"><figure class="photo" id="wImg"><img src="assets/images/karaage.webp" alt="今週の日替わり"></figure>
+  <div><span class="badge">今週の日替わり</span><p class="when" id="wWhen">12/21 – 12/27</p><h3 id="wName">見本：唐揚げ定食</h3><p class="price" id="wPrice"></p><p class="nt" id="wNote">内容と価格は、毎週ここに入ります。</p>
+  <p class="nt">水曜は定休日、日曜はランチのみです。</p></div></div>
+</section>
+
+<style>
+.ab{display:grid;gap:44px;align-items:center}.ab .photo{--r:4/5}
+.ab p+p{margin-top:16px}.ab .more{margin-top:28px}
+.loop{margin-top:clamp(70px,10vw,130px);text-align:center;font:600 clamp(26px,6vw,58px)/1.2 var(--en);letter-spacing:.04em;color:var(--o);white-space:nowrap;overflow:hidden}
+@media(min-width:860px){.ab{grid-template-columns:1fr .8fr;gap:90px}}
+</style>
+<section class="sec wrap" id="about" style="padding-top:clamp(140px,16vw,220px)">
+  <h2 class="ttl">about</h2>
+  <div class="ab"><div class="rise"><p class="lead"><span class="nb">おひとりでも、</span><span class="nb">ご家族でも。</span></p>
+    <p>おいしいごはんが、日常にある幸せ。</p><p>鶏料理を中心に、日替わり定食やお弁当など、毎日の食事を楽しめるメニューをご用意しています。黄色い看板と、山吹色の暖簾が目じるしです。</p>
+    <a class="more" href="#mise">Shop information</a></div>
+  <figure class="photo rise"><img src="assets/images/gaikan.webp" alt="黄色い看板と山吹色の暖簾がかかったお店の入口" loading="lazy" style="object-position:0% 50%"></figure></div>
+  <p class="loop" aria-hidden="true">every day gohan...</p>
+</section>
+
+<style>
+.menu{background:#fff}
+.note{max-width:38em;margin:-20px 0 54px;font-size:13px;color:var(--sub)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 22px}
+.items li{position:relative}.items .photo{margin-bottom:18px}
+.items h3{font:700 16px/1.6 var(--jp);letter-spacing:.06em}.sub{font-size:12px;line-height:1.7;color:var(--sub);margin-top:2px}
+.price{margin-top:8px;font:600 27px/1.3 var(--en)}.price small{font:500 11px/1 var(--jp);margin-left:3px}.price.tbd{font:700 14px/1.6 var(--jp);color:var(--o)}
+.stamp{position:absolute;top:-14px;right:-8px;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--y);font:700 12px/1.25 var(--jp);text-align:center;letter-spacing:.04em}
+.side{display:grid;gap:40px;margin-top:clamp(80px,10vw,120px)}
+.mh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 34px;font:700 19px/1.5 var(--jp);letter-spacing:.1em}.mh small{font:700 12px/1.5 var(--jp);color:var(--sub);letter-spacing:.06em}
+.items+.mh{margin-top:clamp(70px,9vw,110px)}
+.box .bx{--r:3/2;margin:6px 0 10px}.box .bn{margin-top:14px;font-size:12px;line-height:1.8;color:var(--sub)}
+.box .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}.box .two .photo{--r:4/3}
+.box .three{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 6px}.box .three .photo{--r:1/1}
+.box .sh{margin-top:18px;font:700 13px/1.6 var(--jp);color:var(--o);letter-spacing:.1em}
+.box{background:var(--tint);padding:clamp(28px,5vw,48px)}
+.box h3{font:700 18px/1.6 var(--jp);letter-spacing:.1em;margin-bottom:10px}.box .en{display:block;font:600 12px/1.6 var(--en);letter-spacing:.14em;color:var(--o);margin-bottom:4px}
+.list li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font:500 15px/1.6 var(--jp)}
+.list b{flex:none;font:600 18px/1.4 var(--en);white-space:nowrap}.list b small{font:500 11px/1 var(--jp);margin-left:2px}.list span>small{display:block;font-size:12px;line-height:1.7;color:var(--sub)}
+@media(min-width:760px){.items{grid-template-columns:repeat(3,minmax(0,1fr));gap:72px 40px}}
+@media(min-width:860px){.side{grid-template-columns:1fr 1fr;gap:40px;align-items:start}#takeout{grid-column:1/-1}}
+@media(max-width:359px){.items{grid-template-columns:1fr}}
+</style>
+<section class="sec wrap menu" id="menu">
+  <h2 class="ttl">menu</h2>
+  <p class="note">価格はお店のメニュー表より（税込）。おかずのみは、定食の価格から250円引きでお出しできます。</p>
+  <h3 class="mh">定食・鉄板メニュー<small>ひる・よる</small></h3>
+  <ul class="items"><li class="rise"><figure class="photo"><img src="assets/images/sq-karaage.webp" alt="唐揚げ定食" loading="lazy"></figure><h3>唐揚げ定食</h3><p class="sub">ななひらの看板</p><p class="price">980<small>円</small></p></li><li class="rise"><figure class="photo"><img src="assets/images/sq-tonjiru.webp" alt="豚汁定食" loading="lazy"></figure><h3>豚汁定食</h3><p class="sub">具だくさんの豚汁と唐揚げ</p><p class="price">980<small>円</small></p></li><li class="rise"><figure class="photo"><img src="assets/images/sq-tonkatsu.webp" alt="とんかつ定食" loading="lazy"></figure><h3>とんかつ定食</h3><p class="price">1,100<small>円</small></p></li><li class="rise"><figure class="photo"><img src="assets/images/sq-chickenkatsu.webp" alt="チキンカツ定食" loading="lazy"></figure><h3>チキンカツ定食</h3><p class="price">1,030<small>円</small></p></li><li class="rise"><figure class="photo"><img src="assets/images/sq-nanban.webp" alt="チキン南蛮定食" loading="lazy"></figure><h3>チキン南蛮定食</h3><p class="sub">自家製タルタルソース</p><p class="price">1,080<small>円</small></p></li><li class="rise"><figure class="photo"><img src="assets/images/sq-teppan.webp" alt="鉄板チキン定食" loading="lazy"></figure><h3>鉄板チキン定食</h3><p class="sub">鉄板で、じゅうじゅうと</p><p class="price">1,200<small>円</small></p></li><li class="rise"><figure class="photo"><img src="assets/images/sq-terimayo.webp" alt="照りマヨチキン定食" loading="lazy"></figure><h3>照りマヨチキン定食</h3><p class="price">1,200<small>円</small></p></li><li class="rise"><figure class="photo"><img src="assets/images/sq-butabara.webp" alt="豚バラしょうが焼定食" loading="lazy"></figure><h3>豚バラしょうが焼定食</h3><p class="price">1,150<small>円</small></p></li><li class="rise"><figure class="photo"><img src="assets/images/sq-yasai.webp" alt="肉野菜いため定食" loading="lazy"></figure><h3>肉野菜いため定食</h3><p class="price">990<small>円</small></p></li></ul>
+  <h3 class="mh">コンビメニュー<small>よる限定・ボリューム満点</small></h3>
+  <ul class="items"><li class="rise"><figure class="photo"><img src="assets/images/sq-katsukara-c.webp" alt="チキンカツ＋唐揚げ定食" loading="lazy"></figure><span class="stamp" aria-label="夜限定">夜<br>限定</span><h3>チキンカツ＋唐揚げ定食</h3><p class="price">1,300<small>円</small></p></li><li class="rise"><figure class="photo"><img src="assets/images/sq-nanbankara-c.webp" alt="チキン南蛮＋唐揚げ定食" loading="lazy"></figure><span class="stamp" aria-label="夜限定">夜<br>限定</span><h3>チキン南蛮＋唐揚げ定食</h3><p class="price">1,350<small>円</small></p></li><li class="rise"><figure class="photo"><img src="assets/images/sq-teppankara-c.webp" alt="鉄板チキン＋唐揚げ定食" loading="lazy"></figure><span class="stamp" aria-label="夜限定">夜<br>限定</span><h3>鉄板チキン＋唐揚げ定食</h3><p class="price">1,450<small>円</small></p></li><li class="rise"><figure class="photo"><img src="assets/images/sq-wkatsu-c.webp" alt="チキンカツ＋とんかつ Wカツ定食" loading="lazy"></figure><span class="stamp" aria-label="夜限定">夜<br>限定</span><h3>チキンカツ＋とんかつ Wカツ定食</h3><p class="price">1,600<small>円</small></p></li></ul>
+  <div class="side">
+    <div class="box rise"><span class="en">lunch 11:00–15:00</span><h3>ランチタイム</h3>
+      <figure class="photo bx"><img src="assets/images/l-plate.webp" alt="ななひらプレート" loading="lazy"></figure>
+      <ul class="list"><li><span><span class="nb">ななひらプレート</span><small>数量限定・おかずいろいろ・プチデザート付き。ご飯は少なめです</small></span><b>880<small>円</small></b></li><li><span>Aランチ<small>丼ぶり・麺類の日替わり</small></span><b>900〜<small>円</small></b></li><li><span>Bランチ<small>季節の食材を使った日替わり</small></span><b>980〜<small>円</small></b></li></ul>
+      <p class="bn">Aランチ・Bランチの内容と金額は、店内の黒板をご覧ください。</p></div>
+    <div class="box rise"><span class="en">dinner 17:00–20:30</span><h3>ディナータイム</h3>
+      <figure class="photo bx"><img src="assets/images/d-gakuwari.webp" alt="学割定食" loading="lazy"></figure>
+      <ul class="list"><li><span>学割定食<small>学生応援！日替わりメイン・小鉢2つ・ごはん・ミニうどん</small></span><b>990<small>円</small></b></li><li><span>日替わり定食<small>内容は店内の黒板をご覧ください</small></span><b>1,200〜<small>円</small></b></li><li><span>ななひらプレート<small>数量限定・おかず5品・ごはん・みそ汁・サラダ・プチデザート</small></span><b>990<small>円</small></b></li><li><span>ちょいのみセット（ビール）<small>瓶ビール・唐揚げ3個・おつまみ小鉢3品</small></span><b>1,430<small>円</small></b></li><li><span>ちょいのみセット（ハイボール・レモンサワー）<small>唐揚げ3個・おつまみ小鉢3品</small></span><b>1,280<small>円</small></b></li></ul>
+      <p class="bn">ちょいのみセットは、金・土限定で2杯目から50円引きです。</p><ul class="list" hidden></ul></div>
+    <div class="box rise"><span class="en">kids</span><h3>キッズメニュー</h3>
+      <div class="two"><figure class="photo"><img src="assets/images/k-plate.webp" alt="キッズプレート" loading="lazy"></figure><figure class="photo"><img src="assets/images/k-udon.webp" alt="キッズうどん" loading="lazy"></figure></div>
+      <ul class="list"><li><span>キッズプレート</span><b>650<small>円</small></b></li><li><span>キッズうどん</span><b>600<small>円</small></b></li></ul>
+      <p class="bn">ミルク用に熱湯が必要な方は、お申し付けください。</p></div>
+    <div class="box rise"><span class="en">plus</span><h3>おすすめ！ちょい足し</h3>
+      <ul class="list"><li><span>ご飯大盛り</span><b>100<small>円</small></b></li><li><span>生卵</span><b>100<small>円</small></b></li><li><span>大根おろし</span><b>100<small>円</small></b></li><li><span>自家製タルタルソース</span><b>100<small>円</small></b></li><li><span>みそ汁→ミニうどん</span><b>200<small>円</small></b></li></ul>
+      <p class="bn">調味料・お水はセルフでお願いします。漬物は取り放題です。</p></div>
+    <div class="box rise"><span class="en">drink</span><h3>ドリンク</h3>
+      <p class="sh">アルコール</p><ul class="list"><li><span>瓶ビール</span><b>650<small>円</small></b></li><li><span>ハイボール</span><b>500<small>円</small></b></li><li><span>レモンサワー</span><b>480<small>円</small></b></li><li><span>焼酎（芋・麦）<small>ロック・水割り／ソーダ割り＋50円</small></span><b>480<small>円</small></b></li><li><span>ノンアルコールビール</span><b>450<small>円</small></b></li></ul>
+      <p class="sh">ソフトドリンク</p><ul class="list"><li><span>コーラ</span><b>250<small>円</small></b></li><li><span>オレンジジュース</span><b>250<small>円</small></b></li><li><span>ウーロン茶</span><b>250<small>円</small></b></li><li><span>紅茶<small>アイス・ホット</small></span><b>250<small>円</small></b></li><li><span>コーヒー<small>アイス・ホット</small></span><b>250<small>円</small></b></li></ul></div>
+    <div class="box rise" id="takeout"><span class="en">takeout</span><h3>おうちでも、ななひら。</h3>
+      <div class="three"><figure class="photo"><img src="assets/images/t-bento.webp" alt="唐揚げ弁当" loading="lazy"></figure><figure class="photo"><img src="assets/images/t-katsu.webp" alt="チキンカツ弁当" loading="lazy"></figure><figure class="photo"><img src="assets/images/t-omusubi.webp" alt="ななひらおむすびセット" loading="lazy"></figure></div>
+      <p class="sh">手作り弁当</p>
+      <ul class="list"><li><span>唐揚げ弁当</span><b>700<small>円</small></b></li><li><span>日替わり弁当</span><b>750<small>円</small></b></li><li><span>チキンカツ弁当</span><b>750<small>円</small></b></li><li><span>しょうが焼き弁当</span><b>800<small>円</small></b></li><li><span>ご飯の大盛り</span><b>＋100<small>円</small></b></li></ul>
+      <p class="sh">そのほか</p>
+      <ul class="list"><li><span><span class="nb">ななひら</span><span class="nb">おむすびセット</span><small><span class="nb">おむすび2個・</span><span class="nb">唐揚げ2個・</span><span class="nb">小鉢1品</span></small></span><b>550<small>円</small></b></li><li><span>唐揚げ単品<small>4個入</small></span><b>500<small>円</small></b></li><li><span>日替わり小鉢<small>1つ</small></span><b>150<small>円</small></b></li></ul>
+      <p style="margin-top:20px;font-size:13px">できたて、あつあつ。お電話での事前予約OKです。混雑時は少しお時間をいただく場合があります。</p>
+      <a class="btn y" style="margin-top:16px" href="tel:0836399919"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>0836-39-9919</a></div>
+  </div>
+</section>
+
+<style>
+.order{background:var(--ink);color:#fff}
+.order .ttl{color:var(--y)}
+.og{display:grid;gap:40px;align-items:center}.enk{margin-top:34px}.order .cond div{align-items:center}.order .cond dt{line-height:1.5}.enk .eh{font:700 17px/1.6 var(--jp);color:var(--y);margin-bottom:8px;letter-spacing:.1em}.enk .bn{margin-top:12px;font-size:12px;opacity:.85}.og .photo{--r:9/7}
+.og .lead{color:#fff}
+.scenes{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}.scenes li{padding:4px 14px;border:1px solid rgba(255,255,255,.5);border-radius:999px;font-size:13px}
+.cond{border-top:1px solid rgba(255,255,255,.3)}.cond div{display:grid;grid-template-columns:6.5em 1fr;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:14px}.cond dt{color:var(--y);font-weight:700}
+.order .btn{margin-top:26px;color:var(--ink)}
+@media(min-width:860px){.og{grid-template-columns:.95fr 1.05fr;gap:70px}}
+</style>
+<section class="sec wrap order" id="order">
+  <h2 class="ttl">order</h2>
+  <div class="og"><figure class="photo rise"><img src="assets/images/oodoburu.webp" alt="ななひらチッキンの手作りオードブル" loading="lazy"><figcaption>写真は4〜5人前</figcaption></figure>
+  <div class="rise"><p class="lead"><span class="nb">お弁当・オードブルの</span><span class="nb">大口注文、承ります。</span></p>
+    <p>お花見に、ご友人と、ご家族で。ボリューム満点の手作りオードブルです。会議やイベントのお弁当など、まとまった数のご注文もご相談ください。</p>
+    <ul class="scenes"><li>会議・研修</li><li>イベント・差し入れ</li><li>ご家族の集まり</li><li>年末年始のオードブル</li></ul>
+    <dl class="cond"><div><dt>オードブル<br>8品</dt><dd>4,000円（4〜5人前）</dd></div><div><dt>オードブル<br>10品</dt><dd>5,500円（6〜7人前）</dd></div><div><dt>ご予約</dt><dd>オードブルは2日前までにお願いします</dd></div><div><dt>受付</dt><dd>電話・店頭・Instagram</dd></div><div><dt>お弁当</dt><dd>10個以上のご注文は1週間前までにご予約ください</dd></div><div><dt>受け取り</dt><dd>店頭でのお受け取り（配達はしていません）</dd></div></dl><div class="enk"><p class="eh">宴会もできます</p><dl class="cond"><div><dt>コース</dt><dd>4,500円・5,500円（120分飲み放題付き・L.O.90分）</dd></div><div><dt>人数</dt><dd>3名様から。10名様以上で貸切OK（最大30名）</dd></div><div><dt>ご予約</dt><dd>要予約。宴会のみ営業時間の変更もできます</dd></div></dl><p class="bn">コースに限らず、ご予算・人数に合わせてご相談ください。</p></div>
+    <a class="btn y" href="tel:0836399919"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>電話で相談する</a></div></div>
+</section>
+
+<style>
+.past{padding-bottom:clamp(90px,12vw,150px);overflow:hidden}
+.past .ttl{padding-inline:var(--gut)}.past .lead2{padding-inline:var(--gut);margin:-24px 0 36px;font-size:14px}
+.belt{display:flex;gap:16px;width:max-content;animation:belt 60s linear infinite}
+.past:hover .belt,.past:focus-within .belt{animation-play-state:paused}
+.belt figure{flex:none;width:clamp(190px,24vw,290px)}.belt .photo{--r:1/1;display:grid;place-items:center;color:var(--sub);font-size:13px}
+.belt figcaption{font:700 14px/1.6 var(--jp);margin-top:10px;letter-spacing:.06em;min-height:1.6em}
+@keyframes belt{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.belt{animation:none}.past{overflow-x:auto}}
+</style>
+<section class="sec past" id="past" aria-label="これまでのメニュー">
+  <h2 class="ttl">archive</h2><p class="lead2">これまでの日替わりや、季節のメニュー。</p>
+  <div class="belt" id="belt"></div>
+</section>
+
+<style>
+.seats{display:grid;gap:44px}.seats .photo{--r:3/2;margin-bottom:16px}
+.seats h3{display:flex;justify-content:space-between;align-items:baseline;font:700 17px/1.6 var(--jp);letter-spacing:.08em}.seats h3 small{font:600 14px/1 var(--en);color:var(--o)}
+.seats p{font-size:14px;margin-top:4px}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:64px;font:700 14px/1.6 var(--jp);letter-spacing:.1em}.facts li::before{content:"";display:inline-block;width:7px;height:7px;margin-right:10px;border-radius:50%;background:var(--y);vertical-align:.15em}
+@media(min-width:760px){.seats{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}
+</style>
+<section class="sec wrap" id="seki" style="padding-top:0">
+  <h2 class="ttl c">seats</h2>
+  <ul class="seats">
+    <li class="rise"><figure class="photo"><img src="assets/images/zashiki.webp" alt="座卓と紺のギンガムの座布団が並ぶお座敷" loading="lazy"></figure><h3>お座敷<small>8 seats</small></h3><p>ご家族でゆっくり。子ども用の椅子とお子様メニューもあります。</p></li>
+    <li class="rise"><figure class="photo"><img src="assets/images/counter.webp" alt="白い椅子が並ぶカウンター席" loading="lazy"></figure><h3>カウンター<small>6 seats</small></h3><p>お昼休みにも、仕事帰りにも。</p></li>
+    <li class="rise"><figure class="photo"><img src="assets/images/table.webp" alt="木のテーブルと白い椅子のテーブル席" loading="lazy"></figure><h3>テーブル<small>10 seats</small></h3><p>学生さん向けの定食もあります。</p></li>
+  </ul>
+  <ul class="facts"><li>全24席</li><li>全席禁煙</li><li>子ども用椅子あり</li></ul>
+</section>
+
+<style>
+.hibi{background:var(--tint);text-align:center}
+.snap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 auto 40px;max-width:900px}.snap li{aspect-ratio:1;overflow:hidden}.snap img{width:100%;height:100%;object-fit:cover;display:block}
+.hibi p{margin-bottom:22px}
+</style>
+<section class="sec wrap hibi" id="hibi">
+  <h2 class="ttl c">instagram</h2>
+  <ul class="snap"><li><img src="assets/images/tonjiru.webp" alt="豚汁定食" loading="lazy" style="object-position:72% 50%"></li><li><img src="assets/images/karaage.webp" alt="唐揚げ" loading="lazy"></li><li><img src="assets/images/tennai.webp" alt="木のテーブルが並ぶ店内" loading="lazy"></li></ul>
+  <p>最新のお知らせやメニューは、Instagramで発信しています。</p>
+  <a class="btn" href="https://www.instagram.com/nanahira.ube/" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>@nanahira.ube</a>
+</section>
+
+<style>
+.ig{display:grid;gap:48px}
+.shop h3{font:700 22px/1.5 var(--jp);letter-spacing:.12em;margin-bottom:18px}
+.shop dl{display:grid;grid-template-columns:5.5em minmax(0,1fr)}.shop dt,.shop dd{padding:12px 0;border-bottom:1px solid var(--line)}.shop dt{font-weight:700;font-size:13px;color:var(--sub)}
+.shop dd a{font-weight:700;display:inline-block;padding-block:8px;margin-block:-8px}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:28px 0 16px;background:var(--line)}.hours div{background:#fff;padding:14px 0}
+.hours span{font:700 12px/1.4 var(--jp);color:var(--sub);letter-spacing:.1em}.hours b{display:block;font:600 clamp(19px,5vw,26px)/1.4 var(--en);white-space:nowrap}.hours small{font-size:12px}
+.week{width:100%;border-collapse:collapse;table-layout:fixed;font:500 14px/1.4 var(--jp);text-align:center}.week th,.week td{padding:10px 0;font-weight:500;border-bottom:1px solid var(--line)}.week .now{background:var(--y);font-weight:700}.week thead .now::after{content:"今日";display:block;font-size:11px}
+.wk{font-size:13px;margin-top:12px}
+.map{display:grid;place-content:center;justify-items:center;gap:12px;min-height:300px;background:#F4F2EE;text-align:center;font-size:14px;color:var(--sub)}.map svg{width:36px;height:46px}
+.mphoto{--r:4/3;margin-top:4px}
+.ib{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media(min-width:860px){.ig{grid-template-columns:1fr 1fr;gap:72px}}
+</style>
+<section class="sec wrap" id="mise">
+  <h2 class="ttl">shop information</h2>
+  <div class="ig"><div class="shop rise"><h3>ななひらチッキン</h3>
+    <dl><dt>住所</dt><dd><span class="nb">山口県宇部市芝中町7-20</span><span class="nb"> 西村ビル1階</span></dd><dt>電話</dt><dd><a href="tel:0836399919">0836-39-9919</a></dd><dt>駐車場</dt><dd><span class="nb">全11台</span><span class="nb">（店舗横1台・</span><span class="nb">店舗裏10台）</span></dd><dt>お支払い</dt><dd><span class="nb">現金・PayPay・</span><span class="nb">クレジットカード</span></dd></dl>
+    <div class="hours"><div><span>ひる</span><b>11:00–15:00</b><small>ラストオーダー 14:30</small></div><div style="padding-left:18px"><span>よる</span><b>17:00–20:30</b><small>ラストオーダー 20:00</small></div></div>
+    <table class="week"><caption class="sr">曜日ごとの営業（○が営業）</caption>
+    <thead><tr><td><span class="sr">時間帯</span></td><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日</th></tr></thead>
+    <tbody><tr><th scope="row">ひる</th><td>○</td><td>○</td><td class="off">休</td><td>○</td><td>○</td><td>○</td><td>○</td></tr><tr><th scope="row">よる</th><td>○</td><td>○</td><td class="off">休</td><td>○</td><td>○</td><td>○</td><td class="off">休</td></tr></tbody></table>
+    <p class="wk">定休日は水曜日です。ほかに不定休があります。日曜日はランチ営業のみです。</p>
+    <div class="ib"><a class="btn y" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AA%E3%81%AA%E3%81%B2%E3%82%89%E3%83%81%E3%83%83%E3%82%AD%E3%83%B3%20%E5%B1%B1%E5%8F%A3%E7%9C%8C%E5%AE%87%E9%83%A8%E5%B8%82%E8%8A%9D%E4%B8%AD%E7%94%BA7-20" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map"/></svg>Google マップで見る</a><a class="btn" href="tel:0836399919"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>電話をかける</a></div></div>
+  <div class="rise"><!-- 正式版：<div class="map">の中身を、Googleマップの「共有 → 地図を埋め込む」で出る<iframe loading="lazy" title="ななひらチッキンの地図">に差し替え -->
+    <div class="map"><svg viewBox="0 0 48 60" aria-hidden="true"><path d="M24 58S44 38 44 22a20 20 0 0 0-40 0c0 16 20 36 20 36Z" fill="#E39A2A"/><circle cx="24" cy="22" r="8" fill="#fff"/></svg><p><span class="nb">正式版では、ここに</span><span class="nb">Googleマップが入ります</span></p></div>
+    <figure class="photo mphoto"><img src="assets/images/mejirushi.webp" alt="黄色い看板と、山吹色の暖簾がかかった入口" loading="lazy"></figure></div></div>
+</section>
+</main>
+
+<style>
+footer{text-align:center;padding-block:70px calc(110px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+footer .logo{margin-bottom:28px}
+.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-bottom:24px}.fnav a{display:flex;align-items:center;min-height:44px;font:600 13px/1 var(--en);letter-spacing:.1em;text-decoration:none}
+details{max-width:720px;margin:0 auto 24px;text-align:left;border-block:1px solid var(--line)}summary{min-height:54px;display:flex;align-items:center;font-size:14px;font-weight:700;cursor:pointer}summary::after{content:"＋";margin-left:auto}details[open] summary::after{content:"－"}details li{padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.dn{font-size:12px;color:var(--sub)}.dn a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:900px){footer{padding-bottom:60px}}
+.fix{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:rgba(255,255,255,.96);box-shadow:0 -1px 0 var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.fix a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:62px;font:700 12px/1.3 var(--jp);text-decoration:none}.fix a:first-child{background:var(--y)}
+.js .fix{transform:translateY(110%);visibility:hidden;transition:transform .25s ease-out,visibility .25s}.js .fix.in{transform:none;visibility:visible}
+@media(min-width:900px){.fix{display:none}}
+</style>
+<footer class="wrap">
+  <a class="logo" href="#top"><img class="hy" src="assets/images/hiyoko.svg" alt=""><svg class="nm" viewBox="64 19 3946 469" role="img" aria-label="ななひらチッキン"><use href="#nm"/></svg></a>
+  <nav class="fnav" aria-label="フッター"><a href="#about">about</a><a href="#menu">menu</a><a href="#weekly">weekly</a><a href="#takeout">takeout</a><a href="#order">order</a><a href="#seki">seats</a><a href="#mise">shop</a><a href="https://www.instagram.com/nanahira.ube/" target="_blank" rel="noopener noreferrer">instagram</a></nav>
+  
+
+</footer>
+</div>
+<nav class="fix" aria-label="お問い合わせ"><a href="tel:0836399919"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>電話</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AA%E3%81%AA%E3%81%B2%E3%82%89%E3%83%81%E3%83%83%E3%82%AD%E3%83%B3%20%E5%B1%B1%E5%8F%A3%E7%9C%8C%E5%AE%87%E9%83%A8%E5%B8%82%E8%8A%9D%E4%B8%AD%E7%94%BA7-20" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map"/></svg>地図</a><a href="https://www.instagram.com/nanahira.ube/" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M5 3h4l2 5-2.500 1.800a12 12 0 0 0 5.700 5.700L16 13l5 2v4a2 2 0 0 1-2.200 2A17 17 0 0 1 3 5.200 2 2 0 0 1 5 3Z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 22s7.500-7 7.500-12.500a7.500 7.500 0 0 0-15 0C4.500 15 12 22 12 22Z"/><circle cx="12" cy="9.500" r="2.600" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4.200"/></g><circle cx="17.200" cy="6.800" r="1.400" fill="currentColor"/></symbol></g></svg>
+<script>
+{
+  const root = document.documentElement, gate = document.querySelector('.gate'), cloth = [...gate.querySelectorAll('.p')];
+  const stage = document.querySelector('.stage'), hero = document.querySelector('.main'), again = document.querySelector('.again');
+  let run = 0;
+  const close = () => { run++; [gate, stage, ...cloth].forEach(el => el.getAnimations().forEach(a => a.cancel())); root.classList.remove('opening'); };
+  const come = gate.querySelector('.come'), N = 56;
+  // 暖簾を横に細い帯に分ける。帯ごとに少しずつずらすと、布が柔らかく曲がって見える
+  const panes = cloth.map(p => {
+    const ink = p.querySelector('.ink');
+    ink.insertAdjacentHTML('beforeend', `<img class="chick" style="--j:${cloth.indexOf(p)}" src="assets/images/hiyoko.svg" alt="">`);   // 3枚にまたがる1羽   // ロゴのひよこ（お店のInstagramのアイコンから切り抜き）
+    const html = ink.outerHTML; ink.remove();
+    const list = [];
+    for (let k = 0; k < N; k++) {
+      const st = document.createElement('div'); st.className = 's';
+      st.style.top = (k * 100 / N) + '%'; st.style.height = (100 / N) + '%';
+      st.innerHTML = `<div class="f" style="top:${-k * 100}%;height:${N * 100}%">${html}</div><i class="sh"></i>`;
+      p.appendChild(st); list.push({ el: st, sh: st.lastChild, y: (k + .5) / N });
+    }
+    p.classList.add('cut'); return list;
+  });
+  const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  const eio = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+  const sm = x => (x = clamp(x), x * x * (3 - 2 * x));
+  // 両側の幕のふくらみ：上は竿に留まり、胸の高さで最大、裾は少し戻る
+  const side = y => y < .62 ? Math.sin(Math.PI / 2 * y / .62) : 1 - .3 * ((y - .62) / .38) ** 2;
+  // ms：待ち時間（揺れ）、g：押してからの時間（null＝まだ押していない）
+  let lastH = 0;
+  const draw = (ms, g) => {
+    const w = cloth[0].offsetWidth, h = cloth[0].offsetHeight;
+    const e = g == null ? [0, 0, 0] : [eio((g - 250) / 1300), eio((g - 150) / 1700), eio((g - 330) / 1300)];
+    const dx = (j, y) => {
+      let x = (Math.sin(2 * Math.PI * (ms / 3000 + y * .9 + j * .31)) * .05 + Math.sin(2 * Math.PI * (ms / 1700 + y * 1.7 + j * .53)) * .018) * w * y ** 1.2 * (1 - e[j]);
+      if (j === 0) x -= w * .62 * e[0] * side(y);
+      if (j === 1) x += w * .35 * e[1] * y ** 1.6;
+      if (j === 2) x += w * .42 * e[2] * side(y);
+      return x;
+    };
+    // 布を横から見た形（上から順に、帯ごとの傾き θ をつないでいく）。θ>0 は手前へ
+    // 待機中：前後にゆっくり揺れる／押したら：裾から手前へ巻き上がる
+    if (h !== lastH) {   // 帯の高さと中身の位置をピクセルで合わせる（文字がずれて震えないように）
+      lastH = h;
+      panes.forEach(list => list.forEach(({ el }, k) => {
+        el.style.top = (k * h / N) + 'px'; el.style.height = (h / N + 2) + 'px';
+        const f = el.firstChild; f.style.top = (-k * h / N) + 'px'; f.style.height = h + 'px';
+      }));
+    }
+    const P = h * 1.7, ds = h / N, vw = innerWidth;
+    panes.forEach((list, j) => {
+      const cx = cloth[j].offsetLeft + w / 2 - vw / 2;
+      const curl = j === 1 ? -8 * e[1] : -1.1 * e[j];   // マイナス＝店の奥へ
+      const rise = 0;   // 幕ごと上へ抜けていく
+      let yy = 0, zz = 0;
+      list.forEach(({ el, sh, y }, k) => {
+        const u = k / N;
+        const th = (1 - e[j]) * (.24 * Math.sin(2 * Math.PI * ms / 3200 - 2.4 * u + j * .9) + .08 * Math.sin(2 * Math.PI * ms / 1500 - 4.5 * u + j * 1.7)) * u ** .8
+          + Math.max(curl * u ** (j === 1 ? 1 : 1.35), -2.8);
+        const y2 = yy + Math.cos(th) * ds, z2 = Math.max(Math.min(zz + Math.sin(th) * ds, P * .7), -P * 2);
+        const f1 = P / (P - zz), f2 = P / (P - z2);
+        const top = yy * f1, sy = (y2 * f2 - top) / ds;
+        const x = dx(j, y) + cx * (f1 - 1) * e[j], slope = (dx(j, y + .02) - dx(j, y - .02)) / (.04 * h);
+        const bunch = j === 0 ? .28 * e[0] * side(y) : j === 2 ? .2 * e[2] * side(y) : .25 * e[1] * y ** 1.6;
+        const sx = (1 - bunch) * (1 + (f1 - 1) * e[j]), hold = (j === 0 ? -1 : 1) * (1 - (1 - bunch)) * w / 2;
+        el.style.transformOrigin = '50% 0'; el.style.zIndex = 1000 + Math.round(zz);
+        el.style.transform = `translate(${(x + hold).toFixed(2)}px,${(top - k * ds - rise).toFixed(2)}px) skewX(${Math.atan(slope).toFixed(4)}rad) scale(${sx.toFixed(3)},${(Math.sign(sy) || 1) * Math.max(Math.abs(sy), .002)})`;
+        sh.style.opacity = Math.min(.9, Math.abs(slope) * 1.4 + bunch * 1.6 + Math.abs(Math.sin(th)) * .45 + (Math.cos(th) < 0 ? .25 : 0)).toFixed(2);
+        yy = y2; zz = z2;
+      });
+    });
+    cloth.forEach((p, j) => p.querySelectorAll('.loop').forEach(l => { l.style.opacity = (1 - e[j]).toFixed(2); }));
+    if (g == null) return;
+    const z = eio((g - 1350) / 1050);
+    come.style.opacity = 1 - sm(g / 300); come.style.scale = 1 - .2 * sm(g / 300);
+    gate.style.transform = `scale(${1 + 1.6 * z})`; gate.style.opacity = 1 - sm((z - .65) / .35);
+    stage.style.transform = `scale(${.86 + .14 * z})`;
+  };
+  let mode = '', t0 = 0, raf = 0;
+  const reset = () => {
+    cancelAnimationFrame(raf); mode = '';
+    [gate, stage, come].forEach(el => el.removeAttribute('style'));
+    panes.flat().forEach(({ el, sh }) => { el.style.transform = ''; sh.style.opacity = 0; });
+    gate.querySelectorAll('.loop').forEach(l => { l.style.opacity = ''; });
+  };
+  const tick = now => {
+    if (gate._hold) return;
+    if (mode === 'wait') draw(now, null);
+    if (mode === 'go') { const g = now - t0; draw(now, g); if (g > 2500) { reset(); close(); return; } }
+    raf = requestAnimationFrame(tick);
+  };
+  gate._at = g => draw(0, g);   // 確認用：押してから g ミリ秒の形を描く
+  // 暖簾の前で待つ
+  const open = () => { run++; reset(); mode = 'wait'; gate.classList.add('wait'); raf = requestAnimationFrame(tick); setTimeout(() => come.focus({ preventScroll: true }), 60); };
+  // 押したら入る
+  const go = () => {
+    if (mode !== 'wait') return;
+    gate.classList.remove('wait'); mode = 'go'; t0 = performance.now();
+  };
+  come.addEventListener('click', go);
+  dish.put(hero, first);
+  if (root.classList.contains('opening')) open();
+  again.addEventListener('click', () => {
+    dish.put(hero, dish.next());
+    if (calm.matches) return;
+    gate.style.animation = 'none'; root.classList.add('opening'); scrollTo({ top: 0, behavior: 'instant' }); open();
+  });
+  addEventListener('load', () => DISHES.forEach(d => { new Image().src = d.src; }));
+
+  // 今週の日替わり
+  const md = d => { const [y, m, dd] = d.split('-').map(Number); const t = new Date(y, m - 1, dd); return `${m}/${dd}（${'日月火水木金土'[t.getDay()]}）`; };
+  document.getElementById('wWhen').textContent = `${md(WEEKLY.from)} – ${md(WEEKLY.to)}`;
+  document.getElementById('wName').textContent = WEEKLY.name;
+  // 出す期間の間だけ、店名の下にも出す（更新されないまま期間が過ぎたら消える）
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
+  if (WEEKLY.name && WEEKLY.from <= today && today <= WEEKLY.to) {
+    document.getElementById('todayName').textContent = WEEKLY.name;
+    document.getElementById('today').hidden = false;
+  }
+  document.getElementById('wNote').textContent = WEEKLY.note;
+  document.getElementById('wPrice').textContent = WEEKLY.price ? WEEKLY.price + '円' : '';
+  document.querySelector('#wImg img').src = WEEKLY.img;
+  // これまでのメニュー（2周分並べて、途切れずに流す）
+  const card = (p, dup) => `<figure${dup ? ' aria-hidden="true"' : ''}><div class="photo">${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy"${p.pos ? ` style="object-position:${p.pos}"` : ''}>` : '写真が入ります'}</div><figcaption>${p.name}</figcaption></figure>`;
+  document.getElementById('belt').innerHTML = PAST.map(p => card(p)).join('') + PAST.map(p => card(p, 1)).join('');
+
+  // Follow us：オレンジの背景の上では白に
+  const fol = document.querySelector('.follow');
+  const tone = () => {
+    const b = fol.getBoundingClientRect(); fol.style.visibility = 'hidden';
+    let el = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2), on = false;
+    fol.style.visibility = '';
+    while (el && el !== document.documentElement) {
+      const c = getComputedStyle(el).backgroundColor;
+      if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') { on = c === 'rgb(227, 154, 42)'; break; }
+      const k = getComputedStyle(el, '::before').backgroundColor;
+      if (el.classList.contains('kv') && k === 'rgb(227, 154, 42)') { const r = el.getBoundingClientRect(); if (b.top + b.height / 2 > r.top + parseFloat(getComputedStyle(el, '::before').top)) { on = true; break; } }
+      el = el.parentElement;
+    }
+    fol.classList.toggle('on-o', on);
+  };
+  let tq = 0; addEventListener('scroll', () => { if (!tq) tq = requestAnimationFrame(() => { tq = 0; tone(); }); }, { passive: true }); tone();
+
+  // トップの絵：暖簾をくぐったら、お盆に料理がのっていく
+  const heroSec = document.querySelector('.hero');
+  const plate = () => { heroSec.classList.remove('plating'); void heroSec.offsetWidth; heroSec.classList.add('plating'); };
+  let wasOpen = root.classList.contains('opening');
+  new MutationObserver(() => { const now = root.classList.contains('opening'); if (wasOpen && !now) plate(); if (now) heroSec.classList.remove('plating'); wasOpen = now; }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  if (!wasOpen) plate();
+  heroSec.classList.add('still');
+
+  // 営業中・準備中（更新画面で「表示する」にしたときだけ出す）
+  (() => {
+    let st = null; try { st = JSON.parse(localStorage.getItem('nanahira-status') || 'null'); } catch (e) {}
+    if (new URLSearchParams(location.search).has('status-preview')) st = Object.assign({ show: true }, st, { show: true });
+    if (!st || !st.show) return;
+    const el = document.getElementById('openNow'), [, b, sp] = el.children;
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).map(p => [p.type, p.value]));
+    const today = `${parts.year}-${parts.month}-${parts.day}`, wd = parts.weekday, m = +parts.hour * 60 + +parts.minute;
+    const LUNCH = [660, 900, 'ランチ 11:00–15:00（L.O.14:30）'], DINNER = [1020, 1230, 'ディナー 17:00–20:30（L.O.20:00）'];
+    const hit = (st.days || []).find(d => d.date === today) || (st.override && st.override.date === today ? st.override : null);
+    const ov = hit ? hit.mode : '';
+    const show = (on, label, note) => { el.classList.toggle('off', !on); b.textContent = label; sp.textContent = note; el.hidden = false; };
+    if (ov === 'closed') return show(false, '本日休業', '臨時休業です');
+    let slots = wd === 'Wed' ? [] : wd === 'Sun' ? [LUNCH] : [LUNCH, DINNER];
+    if (ov === 'open') slots = [LUNCH, DINNER];
+    if (ov === 'lunchoff') slots = [DINNER];
+    if (ov === 'dinneroff') slots = [LUNCH];
+    if (!slots.length) return show(false, '定休日', '水曜日はお休みです');
+    const part = ov === 'lunchoff' ? '本日はランチお休み・' : ov === 'dinneroff' ? '本日はディナーお休み・' : '';
+    const now = slots.find(([a, z]) => m >= a && m < z);
+    if (now) return show(true, '営業中', part + now[2]);
+    const next = slots.find(([a]) => m < a);
+    if (next) return show(false, '準備中', `${part}${next[2].split(' ')[0]}は${String(next[0] / 60 | 0).padStart(2, '0')}:${String(next[0] % 60).padStart(2, '0')}から`);
+    show(false, '本日の営業は終了しました', '');
+  })();
+
+  // 開閉メニュー
+  const btn = document.querySelector('.burger'), nav = document.getElementById('gnav');
+  const toggle = on => { btn.setAttribute('aria-expanded', on); btn.setAttribute('aria-label', on ? 'メニューを閉じる' : 'メニューを開く'); nav.classList.toggle('open', on); };
+  btn.addEventListener('click', () => toggle(btn.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { toggle(false); btn.focus(); } });
+
+  // スクロールで現れるもの
+  const seen = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rise').forEach(el => seen.observe(el));
+
+  // 固定ナビ・ボタンの背景
+  const fix = document.querySelector('.fix');
+  const show = () => { fix.classList.toggle('in', scrollY > 300); root.classList.toggle('is-scrolled', scrollY > 120); };
+  addEventListener('scroll', show, { passive: true }); show();
+
+  // 今日の曜日（日本時間）
+  const day = new Intl.DateTimeFormat('ja-JP', { weekday: 'short', timeZone: 'Asia/Tokyo' }).format(new Date());
+  const col = '月火水木金土日'.indexOf(day) + 1;
+  if (col) document.querySelectorAll('.week tr').forEach(tr => tr.children[col].classList.add('now'));
+}
+</script>
+</body>
+</html>
