@@ -175,7 +175,7 @@ const PAST = [
   { img: 'assets/images/d-choinomi.webp', name: 'ちょいのみセット' }, { img: 'assets/images/m-nanban.webp', name: 'チキン南蛮定食' }, { img: 'assets/images/t-omusubi.webp', name: 'ななひらおむすびセット' }
 ];
 // ▼ 店主が管理画面で更新した内容（前に開いたときの分を先に使い、あとで最新に差し替える）
-const API = '';  // GASの「読むだけ」の窓口のURL
+const API = 'https://script.google.com/macros/s/AKfycbwxXS0JltTgL51n5z2TcFj01XfdfrUM3mfrzmi7Npk8rNjGVvkc9I49qls4FEUCPgNo7Q/exec?api=1';  // GASの「読むだけ」の窓口
 let LIVE = null;
 try { LIVE = JSON.parse(localStorage.getItem('nh-live') || 'null'); } catch (e) {}
 const applyLive = d => {
@@ -672,7 +672,7 @@ details{max-width:720px;margin:0 auto 24px;text-align:left;border-block:1px soli
   showStatus(LIVE && LIVE.status);
 
   // 最新の内容をGASから受け取って差し替える（届かなければ今の表示のまま）
-  if (API) fetch(API + '?t=' + Date.now()).then(r => r.json()).then(d => {
+  if (API) fetch(API + '&t=' + Date.now()).then(r => r.json()).then(d => {
     if (!d || !d.ok) return;
     try { localStorage.setItem('nh-live', JSON.stringify(d)); } catch (e) {}
     applyLive(d); showMenu(); showStatus(d.status);
