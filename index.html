@@ -6,7 +6,7 @@
 <meta name="claude:search" content="宇部市の定食・お弁当のお店「ななひらチッキン」のホームページ提案用デモ。白地に山吹色1色の細い線の絵、暖簾をくぐるオープニング、余白の多いミニマルなおしながき、お持ち帰り、営業時間と地図リンクがある1ページのサイト。minimal restaurant website demo.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kurenaido&display=swap"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Zen+Maru+Gothic:wght@500;700&display=swap&family=Yusei+Magic&text=%E3%81%84%E3%81%9F%E3%81%A0%E3%81%8D%E3%81%BE%E3%81%99%EF%BC%81">
 <style>
 :root{color-scheme:light;--y:#E39A2A;--o:#E39A2A;--tint:#FFF8DC;--ink:#2E2620;--sub:#7A5A3F;--line:rgba(46,38,32,.16);
@@ -189,7 +189,7 @@ const applyLive = d => {
     WEEKLY.name = w.name.slice(0, 30); WEEKLY.from = w.from; WEEKLY.to = w.to;
     WEEKLY.price = /^\d{1,6}$/.test(w.price || '') ? w.price : '';
     WEEKLY.note = typeof w.note === 'string' ? w.note.slice(0, 60) : '';
-    if (okImg(w.img)) WEEKLY.img = w.img;
+    WEEKLY.img = okImg(w.img);  // 写真がないときは空（黒板を出す）
   }
   if (Array.isArray(d.archive)) {
     PAST.length = 0;
@@ -203,7 +203,7 @@ const first = dish.next();
 if (!calm.matches && !/^#(about|weekly|menu|takeout|order|past|seki|hibi|mise)$/.test(location.hash)) document.documentElement.classList.add('opening');
 </script>
 </head>
-<body>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="chalkfx"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></svg>
 <div class="gate" role="dialog" aria-label="ななひらチッキンの入口"><div class="wall" aria-hidden="true"></div><div class="rod" aria-hidden="true"></div><button class="come" type="button">いらっしゃいませ<span>どうぞお入りください</span></button><div class="cloth" aria-hidden="true"><div class="p"><i class="loop a"></i><i class="loop c"></i><i class="loop b"></i><div class="ink"><b>ご</b></div></div><div class="p m"><i class="loop a"></i><i class="loop c"></i><i class="loop b"></i><div class="ink"><b>は</b></div></div><div class="p"><i class="loop a"></i><i class="loop c"></i><i class="loop b"></i><div class="ink"><b>ん</b></div></div></div></div>
 
 <style>
@@ -293,6 +293,21 @@ html:not(.js) .again{display:none}
 
 <style>
 .weekly{background:var(--y)}
+/* 写真がないときの黒板 */
+#wImg img[hidden]{display:none}
+.chalk{position:absolute;inset:0;container-type:inline-size;padding:3.6cqw;border-radius:inherit;background:linear-gradient(135deg,#8a5a33,#6b4224 40%,#8a5a33 70%,#5e3a1f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.chalk[hidden]{display:none}
+.chalk .sl{position:relative;height:100%;border-radius:3px;overflow:hidden;display:grid;place-content:center;gap:1.6cqw;text-align:center;padding:0 6cqw;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.08),transparent 55%),radial-gradient(ellipse at 75% 85%,rgba(255,255,255,.05),transparent 50%),#2f4a3c;box-shadow:inset 0 0 7cqw rgba(0,0,0,.55)}
+.chalk .sl::before{content:"";position:absolute;inset:0;opacity:.18;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.chalk .sl::after{content:"";position:absolute;left:10%;right:30%;top:62%;height:16%;border-radius:50%;background:rgba(255,255,255,.05);filter:blur(10px);transform:rotate(-4deg)}
+.chalk .t,.chalk .n,.chalk .p{position:relative;z-index:1;margin:0;font-family:"Zen Kurenaido",var(--jp);font-weight:400}
+.chalk .t{color:#F3D27A;font-size:4.6cqw;letter-spacing:.2em;opacity:.92}
+.chalk .t::before,.chalk .t::after{content:"";display:inline-block;width:6cqw;height:2px;margin:0 2cqw;vertical-align:middle;background:rgba(243,210,122,.7);border-radius:2px}
+.chalk .n{color:#F7F4EC;font-size:var(--fs,11cqw);line-height:1.25;letter-spacing:.06em;text-wrap:balance;line-break:strict;text-shadow:0 0 1px rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.25),1px 1px 0 rgba(255,255,255,.15);filter:url(#chalkfx)}
+.chalk .p{color:#F3A5A0;font-size:6cqw;filter:url(#chalkfx)}
+.chalk .tr{position:absolute;left:12%;right:12%;bottom:1.1cqw;height:1.4cqw;border-radius:3px;background:rgba(0,0,0,.25)}
+.chalk .c1,.chalk .c2{position:absolute;bottom:.9cqw;height:1.7cqw;border-radius:3px;z-index:2}
+.chalk .c1{right:18%;width:7cqw;background:#f4f1e8}.chalk .c2{right:25%;width:5cqw;background:#F3D27A}
 .wk2{display:grid;gap:30px;align-items:center}
 .wk2 .photo{--r:4/3;background:#fff}
 .wk2 .when{font:600 clamp(17px,4vw,24px)/1.4 var(--en);letter-spacing:.02em}
@@ -304,7 +319,7 @@ html:not(.js) .again{display:none}
 </style>
 <section class="sec wrap weekly" id="weekly" style="margin-top:60px">
   <h2 class="ttl">weekly</h2>
-  <div class="wk2"><figure class="photo" id="wImg"><img src="assets/images/karaage.webp" alt="今週の日替わり"></figure>
+  <div class="wk2"><figure class="photo" id="wImg"><img src="assets/images/karaage.webp" alt="今週の日替わり"><div class="chalk" hidden aria-hidden="true"><div class="sl"><p class="t">今週の日替わり</p><p class="n"></p><p class="p"></p></div><span class="tr"></span><span class="c1"></span><span class="c2"></span></div></figure>
   <div><span class="badge">今週の日替わり</span><p class="when" id="wWhen">12/21 – 12/27</p><h3 id="wName">唐揚げ定食</h3><p class="price" id="wPrice">980円</p><p class="nt" id="wNote">ななひらの看板メニューです。</p>
   <p class="nt">水曜は定休日、日曜はランチのみです。</p></div></div>
 </section>
@@ -623,7 +638,17 @@ details{max-width:720px;margin:0 auto 24px;text-align:left;border-block:1px soli
   } else document.getElementById('today').hidden = true;
   document.getElementById('wNote').textContent = WEEKLY.note;
   document.getElementById('wPrice').textContent = WEEKLY.price ? WEEKLY.price + '円' : '';
-  document.querySelector('#wImg img').src = WEEKLY.img;
+  // 写真がないときは黒板に料理名と値段を書く
+  const chalk = (box, name, price) => {
+    const c = box.querySelector('.chalk'); if (!c) return;
+    const len = [...(name || '')].length || 1;
+    c.querySelector('.n').textContent = name || '';
+    c.querySelector('.n').style.setProperty('--fs', Math.max(6.2, Math.min(11, 70 / len)) + 'cqw');
+    c.querySelector('.p').textContent = price ? price + '円' : '';
+  };
+  const wi = document.querySelector('#wImg img');
+  if (WEEKLY.img) { wi.src = WEEKLY.img; wi.hidden = false; document.querySelector('#wImg .chalk').hidden = true; }
+  else { wi.hidden = true; wi.removeAttribute('src'); chalk(document.getElementById('wImg'), WEEKLY.name, WEEKLY.price); document.querySelector('#wImg .chalk').hidden = false; }
   // これまでのメニュー（2周分並べて、途切れずに流す）
   const card = (p, dup) => `<figure${dup ? ' aria-hidden="true"' : ''}><div class="photo">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"${okPos(p.pos) ? ` style="object-position:${okPos(p.pos)}"` : ''}>` : '写真が入ります'}</div><figcaption>${esc(p.name)}</figcaption></figure>`;
   document.getElementById('belt').innerHTML = PAST.map(p => card(p)).join('') + PAST.map(p => card(p, 1)).join('');
